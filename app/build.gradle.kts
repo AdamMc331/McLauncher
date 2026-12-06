@@ -17,7 +17,7 @@ android {
     }
 
     defaultConfig {
-        applicationId = "template.app.id"
+        applicationId = "com.adammcneilly.mclauncher"
         minSdk = libs.versions.minSdk.get().toInt()
         targetSdk = libs.versions.compileSdk.get().toInt()
         versionCode = 1
@@ -55,7 +55,7 @@ android {
         }
     }
 
-    namespace = "template"
+    namespace = "com.adammcneilly.mclauncher"
 }
 
 dependencies {
@@ -66,7 +66,6 @@ dependencies {
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.ktx)
     implementation(libs.androidx.room.runtime)
-    implementation(libs.bundles.androidx.xr)
     implementation(libs.coil.compose)
     implementation(libs.coil.okhttp)
     implementation(libs.compose.material)

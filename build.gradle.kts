@@ -15,7 +15,6 @@ plugins {
 }
 
 apply(from = "buildscripts/githooks.gradle")
-apply(from = "buildscripts/setup.gradle")
 
 subprojects {
     apply(plugin = "io.gitlab.arturbosch.detekt")
