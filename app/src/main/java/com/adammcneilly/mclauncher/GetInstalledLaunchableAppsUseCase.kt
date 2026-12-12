@@ -25,6 +25,7 @@ class GetInstalledLaunchableAppsUseCase
             )
 
             return installedApps
+                .asSequence()
                 .filter { installedApp ->
                     installedApp.activityInfo.packageName != selfPackageName
                 }.map { installedApp ->
@@ -33,6 +34,8 @@ class GetInstalledLaunchableAppsUseCase
                         icon = installedApp.activityInfo.loadIcon(packageManager),
                         packageName = installedApp.activityInfo.packageName,
                     )
-                }
+                }.sortedBy { app ->
+                    app.name
+                }.toList()
         }
     }
