@@ -1,0 +1,20 @@
+package com.adammcneilly.mclauncher
+
+import android.content.Context
+import android.content.Intent
+import dagger.hilt.android.qualifiers.ApplicationContext
+import javax.inject.Inject
+
+class LaunchAppUseCaseImpl
+    @Inject
+    constructor(
+        @ApplicationContext private val context: Context,
+    ) : LaunchAppUseCase {
+        private val packageManager = context.packageManager
+
+        override fun invoke(app: LaunchableApp) {
+            val launchIntent = packageManager.getLaunchIntentForPackage(app.packageName) ?: return
+            launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            context.startActivity(launchIntent)
+        }
+    }

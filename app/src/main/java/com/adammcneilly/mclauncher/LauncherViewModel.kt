@@ -1,0 +1,45 @@
+package com.adammcneilly.mclauncher
+
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import javax.inject.Inject
+
+/**
+ * This is the main state management container for the launcher.
+ *
+ * All injected use cases will be used to fetch or launch applications on device,
+ * exposing public functions that our [MainActivity] will facilitate.
+ */
+@HiltViewModel
+class LauncherViewModel
+    @Inject
+    constructor(
+        private val getLaunchableAppsUseCase: GetLaunchableAppsUseCase,
+        private val launchAppUseCase: LaunchAppUseCase,
+    ) : ViewModel() {
+        private val mutableApps = MutableStateFlow<List<LaunchableApp>>(emptyList())
+        val apps: StateFlow<List<LaunchableApp>> = mutableApps.asStateFlow()
+
+        init {
+            refreshApps()
+        }
+
+        fun refreshApps() {
+            viewModelScope.launch {
+                withContext(Dispatchers.IO) {
+                    mutableApps.value = getLaunchableAppsUseCase.invoke()
+                }
+            }
+        }
+
+        fun launchApp(app: LaunchableApp) {
+            launchAppUseCase.invoke(app)
+        }
+    }
