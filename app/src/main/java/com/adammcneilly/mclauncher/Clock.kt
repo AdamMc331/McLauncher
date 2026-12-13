@@ -20,9 +20,17 @@ import androidx.compose.ui.platform.LocalContext
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
-private fun getFormattedTime(time: LocalDateTime): String = DateTimeFormatter.ofPattern("hh\nmm").format(time)
+private fun getFormattedTime(
+    time: LocalDateTime,
+): String {
+    return DateTimeFormatter.ofPattern("hh\nmm").format(time)
+}
 
-private fun getFormattedDate(date: LocalDateTime): String = DateTimeFormatter.ofPattern("EEEE, MMMM dd, yyyy").format(date)
+private fun getFormattedDate(
+    date: LocalDateTime,
+): String {
+    return DateTimeFormatter.ofPattern("EEEE, MMMM dd, yyyy").format(date)
+}
 
 @Composable
 fun Clock(

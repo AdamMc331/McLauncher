@@ -41,7 +41,9 @@ class LauncherViewModel
             }
         }
 
-        fun launchApp(app: LaunchableApp) {
+        fun launchApp(
+            app: LaunchableApp,
+        ) {
             launchAppUseCase.invoke(app)
         }
 

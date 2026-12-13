@@ -14,13 +14,19 @@ import javax.inject.Singleton
 abstract class AppModule {
     @Singleton
     @Binds
-    abstract fun bindsGetLaunchableAppsUseCase(impl: GetInstalledLaunchableAppsUseCase): GetLaunchableAppsUseCase
+    abstract fun bindsGetLaunchableAppsUseCase(
+        impl: GetInstalledLaunchableAppsUseCase,
+    ): GetLaunchableAppsUseCase
 
     @Singleton
     @Binds
-    abstract fun bindsLaunchAppUseCase(impl: LaunchAppUseCaseImpl): LaunchAppUseCase
+    abstract fun bindsLaunchAppUseCase(
+        impl: LaunchAppUseCaseImpl,
+    ): LaunchAppUseCase
 
     @Singleton
     @Binds
-    abstract fun bindsDateTimeProvider(impl: SystemDateTimeProvider): DateTimeProvider
+    abstract fun bindsDateTimeProvider(
+        impl: SystemDateTimeProvider,
+    ): DateTimeProvider
 }
