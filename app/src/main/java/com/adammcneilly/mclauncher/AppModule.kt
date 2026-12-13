@@ -19,4 +19,8 @@ abstract class AppModule {
     @Singleton
     @Binds
     abstract fun bindsLaunchAppUseCase(impl: LaunchAppUseCaseImpl): LaunchAppUseCase
+
+    @Singleton
+    @Binds
+    abstract fun bindsDateTimeProvider(impl: SystemDateTimeProvider): DateTimeProvider
 }
