@@ -47,5 +47,7 @@ class LauncherViewModel
             launchAppUseCase.invoke(app)
         }
 
-        fun getCurrentTime(): LocalDateTime = dateTimeProvider.now()
+        fun getCurrentTime(): LocalDateTime {
+            return dateTimeProvider.now()
+        }
     }
