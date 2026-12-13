@@ -59,6 +59,7 @@ android {
 }
 
 dependencies {
+    implementation("com.google.accompanist:accompanist-drawablepainter:0.37.3")
     implementation(platform(libs.compose.bom))
     implementation(libs.android.material)
     implementation(libs.androidx.activity.compose)
