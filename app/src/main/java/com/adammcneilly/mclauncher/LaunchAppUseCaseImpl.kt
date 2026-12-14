@@ -12,7 +12,9 @@ class LaunchAppUseCaseImpl
     ) : LaunchAppUseCase {
         private val packageManager = context.packageManager
 
-        override fun invoke(app: LaunchableApp) {
+        override fun invoke(
+            app: LaunchableApp,
+        ) {
             val launchIntent = packageManager.getLaunchIntentForPackage(app.packageName) ?: return
             launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             context.startActivity(launchIntent)

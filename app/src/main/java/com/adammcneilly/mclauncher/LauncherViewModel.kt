@@ -9,6 +9,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import java.time.LocalDateTime
 import javax.inject.Inject
 
 /**
@@ -23,6 +24,7 @@ class LauncherViewModel
     constructor(
         private val getLaunchableAppsUseCase: GetLaunchableAppsUseCase,
         private val launchAppUseCase: LaunchAppUseCase,
+        private val dateTimeProvider: DateTimeProvider,
     ) : ViewModel() {
         private val mutableApps = MutableStateFlow<List<LaunchableApp>>(emptyList())
         val apps: StateFlow<List<LaunchableApp>> = mutableApps.asStateFlow()
@@ -39,7 +41,13 @@ class LauncherViewModel
             }
         }
 
-        fun launchApp(app: LaunchableApp) {
+        fun launchApp(
+            app: LaunchableApp,
+        ) {
             launchAppUseCase.invoke(app)
+        }
+
+        fun getCurrentTime(): LocalDateTime {
+            return dateTimeProvider.now()
         }
     }
