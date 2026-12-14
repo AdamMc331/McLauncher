@@ -21,7 +21,9 @@ data class LaunchableApp(
     val icon: Drawable,
 ) {
     @Composable
-    fun rememberBitmap(sizePx: Int): ImageBitmap =
+    fun rememberBitmap(
+        sizePx: Int,
+    ): ImageBitmap =
         remember(packageName) {
             icon
                 .toBitmap(
