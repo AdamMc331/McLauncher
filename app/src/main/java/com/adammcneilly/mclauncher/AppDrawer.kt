@@ -13,6 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 
+private const val APP_DRAWER_COLUMNS = 4
+
 @Composable
 fun AppDrawer(
     apps: List<LaunchableApp>,
@@ -21,7 +23,7 @@ fun AppDrawer(
 ) {
     Surface {
         LazyVerticalGrid(
-            columns = GridCells.Fixed(4),
+            columns = GridCells.Fixed(APP_DRAWER_COLUMNS),
             contentPadding = WindowInsets.systemBars.asPaddingValues(),
             verticalArrangement = Arrangement.spacedBy(16.dp),
             horizontalArrangement = Arrangement.spacedBy(8.dp),

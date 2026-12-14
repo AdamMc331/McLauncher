@@ -14,6 +14,8 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 
+private const val BITMAP_SIZE_PX = 144
+
 @Composable
 fun AppGridItem(
     app: LaunchableApp,
@@ -25,7 +27,7 @@ fun AppGridItem(
         modifier = modifier,
     ) {
         Image(
-            bitmap = app.rememberBitmap(144),
+            bitmap = app.rememberBitmap(BITMAP_SIZE_PX),
             contentDescription = app.name,
             modifier = Modifier
                 .size(48.dp)
