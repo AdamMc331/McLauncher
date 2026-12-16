@@ -12,13 +12,14 @@ import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import com.adammcneilly.mclauncher.models.App
 
 private const val APP_DRAWER_COLUMNS = 4
 
 @Composable
 fun AppDrawer(
-    apps: List<LaunchableApp>,
-    onAppClick: (LaunchableApp) -> Unit,
+    apps: List<App>,
+    onAppClick: (App) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Surface {

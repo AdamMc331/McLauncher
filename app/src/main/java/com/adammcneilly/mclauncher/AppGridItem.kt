@@ -13,12 +13,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import com.adammcneilly.mclauncher.models.App
+import com.google.accompanist.drawablepainter.rememberDrawablePainter
 
 private const val BITMAP_SIZE_PX = 144
 
 @Composable
 fun AppGridItem(
-    app: LaunchableApp,
+    app: App,
     modifier: Modifier = Modifier,
 ) {
     Column(
@@ -27,7 +29,7 @@ fun AppGridItem(
         modifier = modifier,
     ) {
         Image(
-            bitmap = app.rememberBitmap(BITMAP_SIZE_PX),
+            painter = rememberDrawablePainter(app.icon),
             contentDescription = app.name,
             modifier = Modifier
                 .size(48.dp)

@@ -1,4 +1,4 @@
-package com.adammcneilly.mclauncher
+package com.adammcneilly.mclauncher.models
 
 import android.graphics.drawable.Drawable
 import androidx.compose.runtime.Composable
@@ -15,20 +15,8 @@ import androidx.core.graphics.drawable.toBitmap
  * the app when the user clicks on an app.
  * @property[icon] The [Drawable] entity for the application's visual icon.
  */
-data class LaunchableApp(
+data class App(
     val name: String,
     val packageName: String,
     val icon: Drawable,
-) {
-    @Composable
-    fun rememberBitmap(
-        sizePx: Int,
-    ): ImageBitmap =
-        remember(packageName) {
-            icon
-                .toBitmap(
-                    width = sizePx,
-                    height = sizePx,
-                ).asImageBitmap()
-        }
-}
+)

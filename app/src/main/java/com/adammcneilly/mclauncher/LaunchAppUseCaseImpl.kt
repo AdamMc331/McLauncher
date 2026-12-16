@@ -2,6 +2,7 @@ package com.adammcneilly.mclauncher
 
 import android.content.Context
 import android.content.Intent
+import com.adammcneilly.mclauncher.models.App
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
@@ -13,7 +14,7 @@ class LaunchAppUseCaseImpl
         private val packageManager = context.packageManager
 
         override fun invoke(
-            app: LaunchableApp,
+            app: App,
         ) {
             val launchIntent = packageManager.getLaunchIntentForPackage(app.packageName) ?: return
             launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)

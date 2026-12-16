@@ -2,6 +2,7 @@ package com.adammcneilly.mclauncher
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.adammcneilly.mclauncher.models.App
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -26,8 +27,8 @@ class LauncherViewModel
         private val launchAppUseCase: LaunchAppUseCase,
         private val dateTimeProvider: DateTimeProvider,
     ) : ViewModel() {
-        private val mutableApps = MutableStateFlow<List<LaunchableApp>>(emptyList())
-        val apps: StateFlow<List<LaunchableApp>> = mutableApps.asStateFlow()
+        private val mutableApps = MutableStateFlow<List<App>>(emptyList())
+        val apps: StateFlow<List<App>> = mutableApps.asStateFlow()
 
         init {
             refreshApps()
@@ -42,7 +43,7 @@ class LauncherViewModel
         }
 
         fun launchApp(
-            app: LaunchableApp,
+            app: App,
         ) {
             launchAppUseCase.invoke(app)
         }
