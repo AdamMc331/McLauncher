@@ -1,4 +1,4 @@
-package com.adammcneilly.mclauncher
+package com.adammcneilly.mclauncher.components
 
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement

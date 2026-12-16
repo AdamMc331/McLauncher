@@ -1,4 +1,4 @@
-package com.adammcneilly.mclauncher
+package com.adammcneilly.mclauncher.datetime
 
 import java.time.LocalDateTime
 

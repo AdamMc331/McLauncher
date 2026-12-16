@@ -1,4 +1,4 @@
-package com.adammcneilly.mclauncher
+package com.adammcneilly.mclauncher.usecases
 
 import android.content.Context
 import android.content.Intent
@@ -7,7 +7,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /**
- * This implementation of [GetLaunchableAppsUseCase] pulls all [com.adammcneilly.mclauncher.models.App]
+ * This implementation of [GetLaunchableAppsUseCase] pulls all [App]
  * entities that are installed on the user's device, queried via the supplied [context].
  */
 class GetInstalledLaunchableAppsUseCase

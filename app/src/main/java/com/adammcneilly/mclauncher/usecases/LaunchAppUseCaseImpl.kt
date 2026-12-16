@@ -1,4 +1,4 @@
-package com.adammcneilly.mclauncher
+package com.adammcneilly.mclauncher.usecases
 
 import android.content.Context
 import android.content.Intent

@@ -1,4 +1,4 @@
-package com.adammcneilly.mclauncher
+package com.adammcneilly.mclauncher.usecases
 
 import com.adammcneilly.mclauncher.models.App
 
