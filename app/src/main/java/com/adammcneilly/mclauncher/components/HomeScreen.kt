@@ -1,4 +1,4 @@
-package com.adammcneilly.mclauncher
+package com.adammcneilly.mclauncher.components
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import com.adammcneilly.mclauncher.LauncherViewModel
 
 @Composable
 fun HomeScreen(

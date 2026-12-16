@@ -2,6 +2,10 @@ package com.adammcneilly.mclauncher
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.adammcneilly.mclauncher.datetime.DateTimeProvider
+import com.adammcneilly.mclauncher.models.App
+import com.adammcneilly.mclauncher.usecases.GetInstalledAppsUseCase
+import com.adammcneilly.mclauncher.usecases.LaunchAppUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -22,12 +26,12 @@ import javax.inject.Inject
 class LauncherViewModel
     @Inject
     constructor(
-        private val getLaunchableAppsUseCase: GetLaunchableAppsUseCase,
+        private val getInstalledAppsUseCase: GetInstalledAppsUseCase,
         private val launchAppUseCase: LaunchAppUseCase,
         private val dateTimeProvider: DateTimeProvider,
     ) : ViewModel() {
-        private val mutableApps = MutableStateFlow<List<LaunchableApp>>(emptyList())
-        val apps: StateFlow<List<LaunchableApp>> = mutableApps.asStateFlow()
+        private val mutableApps = MutableStateFlow<List<App>>(emptyList())
+        val apps: StateFlow<List<App>> = mutableApps.asStateFlow()
 
         init {
             refreshApps()
@@ -36,13 +40,13 @@ class LauncherViewModel
         fun refreshApps() {
             viewModelScope.launch {
                 withContext(Dispatchers.IO) {
-                    mutableApps.value = getLaunchableAppsUseCase.invoke()
+                    mutableApps.value = getInstalledAppsUseCase.invoke()
                 }
             }
         }
 
         fun launchApp(
-            app: LaunchableApp,
+            app: App,
         ) {
             launchAppUseCase.invoke(app)
         }

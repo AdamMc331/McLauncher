@@ -1,4 +1,4 @@
-package com.adammcneilly.mclauncher
+package com.adammcneilly.mclauncher.components
 
 import android.content.BroadcastReceiver
 import android.content.Context
