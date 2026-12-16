@@ -1,6 +1,11 @@
 package com.adammcneilly.mclauncher
 
 import android.graphics.drawable.Drawable
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.graphics.asImageBitmap
+import androidx.core.graphics.drawable.toBitmap
 
 /**
  * Defines a user application that can be launched from our launcher application.
@@ -14,4 +19,16 @@ data class LaunchableApp(
     val name: String,
     val packageName: String,
     val icon: Drawable,
-)
+) {
+    @Composable
+    fun rememberBitmap(
+        sizePx: Int,
+    ): ImageBitmap =
+        remember(packageName) {
+            icon
+                .toBitmap(
+                    width = sizePx,
+                    height = sizePx,
+                ).asImageBitmap()
+        }
+}
