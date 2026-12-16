@@ -5,6 +5,7 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import com.adammcneilly.mclauncher.theme.McLauncherTheme
 import com.adammcneilly.mclauncher.components.LauncherRoot
 import dagger.hilt.android.AndroidEntryPoint
 
@@ -19,9 +20,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            LauncherRoot(
-                viewModel = viewModel,
-            )
+            McLauncherTheme {
+                LauncherRoot(
+                    viewModel = viewModel,
+                )
+            }
         }
     }
 
