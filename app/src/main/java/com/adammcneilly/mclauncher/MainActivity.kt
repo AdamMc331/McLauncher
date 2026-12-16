@@ -5,8 +5,8 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
-import com.adammcneilly.mclauncher.theme.McLauncherTheme
 import com.adammcneilly.mclauncher.components.LauncherRoot
+import com.adammcneilly.mclauncher.theme.McLauncherTheme
 import dagger.hilt.android.AndroidEntryPoint
 
 @AndroidEntryPoint
