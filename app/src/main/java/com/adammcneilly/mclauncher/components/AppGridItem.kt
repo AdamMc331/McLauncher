@@ -16,8 +16,6 @@ import androidx.compose.ui.unit.dp
 import com.adammcneilly.mclauncher.models.App
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 
-private const val BITMAP_SIZE_PX = 144
-
 @Composable
 fun AppGridItem(
     app: App,
