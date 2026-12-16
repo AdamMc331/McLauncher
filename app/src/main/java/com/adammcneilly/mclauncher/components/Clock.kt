@@ -4,10 +4,13 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -17,6 +20,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -34,20 +39,21 @@ private fun getFormattedDate(
 
 @Composable
 fun Clock(
-    now: () -> LocalDateTime,
+    currentTimeProvider: () -> LocalDateTime,
     modifier: Modifier = Modifier,
+    color: Color = Color.White,
 ) {
     val context = LocalContext.current
 
     var timeText by remember {
         mutableStateOf(
-            getFormattedTime(now()),
+            getFormattedTime(currentTimeProvider()),
         )
     }
 
     var dateText by remember {
         mutableStateOf(
-            getFormattedDate(now()),
+            getFormattedDate(currentTimeProvider()),
         )
     }
 
@@ -57,8 +63,8 @@ fun Clock(
                 ctx: Context?,
                 intent: Intent?,
             ) {
-                timeText = getFormattedTime(now())
-                dateText = getFormattedDate(now())
+                timeText = getFormattedTime(currentTimeProvider())
+                dateText = getFormattedDate(currentTimeProvider())
             }
         }
 
@@ -75,20 +81,33 @@ fun Clock(
         }
     }
 
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        modifier = modifier,
+    CompositionLocalProvider(
+        LocalContentColor provides color,
     ) {
-        Text(
-            text = timeText,
-            style = MaterialTheme.typography.displayLargeEmphasized,
-            color = Color.White,
-        )
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            modifier = modifier,
+        ) {
+            Text(
+                text = timeText,
+                style = MaterialTheme.typography.displayLargeEmphasized,
+            )
 
-        Text(
-            text = dateText,
-            style = MaterialTheme.typography.titleMediumEmphasized,
-            color = Color.White,
-        )
+            Text(
+                text = dateText,
+                style = MaterialTheme.typography.titleMediumEmphasized,
+            )
+        }
     }
+}
+
+@Composable
+@Preview
+private fun ClockPreview() {
+    Clock(
+        currentTimeProvider = {
+            LocalDateTime.now()
+        },
+    )
 }
