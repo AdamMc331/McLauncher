@@ -46,8 +46,8 @@ class GetInstalledAppsUseCaseImpl @Inject constructor(
                 null,
                 userHandle,
             ).asSequence()
-            .filter { installedApp ->
-                installedApp.activityInfo.packageName != selfPackageName
+            .filter { launcherActivityInfo ->
+                launcherActivityInfo.activityInfo.packageName != selfPackageName
             }.map { installedApp ->
                 App(installedApp)
             }.sortedBy { app ->
