@@ -2,7 +2,6 @@ package com.adammcneilly.mclauncher.usecases
 
 import android.content.Context
 import android.content.pm.LauncherApps
-import android.os.Build
 import android.os.UserHandle
 import com.adammcneilly.mclauncher.models.App
 import com.adammcneilly.mclauncher.models.UserProfileType
@@ -27,13 +26,8 @@ class GetInstalledAppsUseCaseImpl @Inject constructor(
         val profiles = launcherApps.profiles
 
         return profiles.associate { userHandle ->
-            val profileType = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.VANILLA_ICE_CREAM) {
-                val userInfo = launcherApps.getLauncherUserInfo(userHandle)
-                UserProfileType.fromLauncherUserInfo(userInfo)
-            } else {
-                UserProfileType.Personal
-            }
-
+            val userInfo = launcherApps.getLauncherUserInfo(userHandle)
+            val profileType = UserProfileType.fromLauncherUserInfo(userInfo)
             profileType to getAppsForUserHandle(userHandle)
         }
     }
