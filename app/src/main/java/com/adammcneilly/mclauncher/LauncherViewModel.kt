@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.adammcneilly.mclauncher.datetime.DateTimeProvider
 import com.adammcneilly.mclauncher.models.App
+import com.adammcneilly.mclauncher.models.UserProfileType
 import com.adammcneilly.mclauncher.usecases.GetInstalledAppsUseCase
 import com.adammcneilly.mclauncher.usecases.LaunchAppUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -30,8 +31,8 @@ class LauncherViewModel
         private val launchAppUseCase: LaunchAppUseCase,
         private val dateTimeProvider: DateTimeProvider,
     ) : ViewModel() {
-        private val mutableApps = MutableStateFlow<List<App>>(emptyList())
-        val apps: StateFlow<List<App>> = mutableApps.asStateFlow()
+        private val mutableApps = MutableStateFlow<Map<UserProfileType, List<App>>>(emptyMap())
+        val apps: StateFlow<Map<UserProfileType, List<App>>> = mutableApps.asStateFlow()
 
         init {
             refreshApps()

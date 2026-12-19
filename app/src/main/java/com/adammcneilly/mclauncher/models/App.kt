@@ -1,5 +1,6 @@
 package com.adammcneilly.mclauncher.models
 
+import android.content.pm.LauncherActivityInfo
 import android.graphics.drawable.Drawable
 
 /**
@@ -14,4 +15,12 @@ data class App(
     val name: String,
     val packageName: String,
     val icon: Drawable,
-)
+) {
+    constructor(
+        launcherApp: LauncherActivityInfo,
+    ) : this(
+        name = launcherApp.label.toString(),
+        icon = launcherApp.getIcon(0),
+        packageName = launcherApp.activityInfo.packageName,
+    )
+}
