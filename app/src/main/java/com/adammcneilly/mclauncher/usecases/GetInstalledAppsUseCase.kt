@@ -9,8 +9,7 @@ import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 /**
- * Get a list of [App] entities that will be rendered somewhere
- * in the launcher application.
+ * Get a map of [App] entities to a [UserProfileType] that are installed on the app.
  */
 interface GetInstalledAppsUseCase {
     suspend operator fun invoke(): Map<UserProfileType, List<App>>
