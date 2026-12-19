@@ -22,6 +22,8 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.adammcneilly.mclauncher.theme.goldmanFontFamily
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -91,12 +93,17 @@ fun Clock(
         ) {
             Text(
                 text = timeText,
-                style = MaterialTheme.typography.displayLargeEmphasized,
+                style = MaterialTheme.typography.displayLargeEmphasized.copy(
+                    lineHeight = 75.sp,
+                ),
+                fontSize = 100.sp,
+                fontFamily = goldmanFontFamily,
             )
 
             Text(
                 text = dateText,
                 style = MaterialTheme.typography.titleMediumEmphasized,
+                fontFamily = goldmanFontFamily,
             )
         }
     }
