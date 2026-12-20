@@ -111,10 +111,10 @@ fun Clock(
 
 @Composable
 @Preview
-private fun ClockPreview() {
+fun ClockPreview() {
     Clock(
         currentTimeProvider = {
-            LocalDateTime.now()
+            LocalDateTime.of(2027, 1, 1, 10, 10)
         },
     )
 }

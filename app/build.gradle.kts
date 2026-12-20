@@ -88,7 +88,9 @@ dependencies {
 
     annotationProcessor(libs.androidx.room.compiler)
 
+    testImplementation(libs.compose.preview.scanner)
     testImplementation(libs.junit)
+    testImplementation(libs.test.parameter.injector)
 
     androidTestImplementation(platform(libs.compose.bom))
     androidTestImplementation(libs.androidx.test.espresso.core)
