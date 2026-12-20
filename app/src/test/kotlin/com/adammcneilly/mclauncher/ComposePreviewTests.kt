@@ -18,7 +18,6 @@ object ComposablePreviewProvider : TestParameterValuesProvider() {
     ): List<ComposablePreview<AndroidPreviewInfo>> =
         AndroidComposablePreviewScanner()
             .scanPackageTrees("com.adammcneilly.mclauncher.components")
-            .includeAnnotationInfoForAllOf(PaparazziConfig::class.java)
             .getPreviews()
 }
 

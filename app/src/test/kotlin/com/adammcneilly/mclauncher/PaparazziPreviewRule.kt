@@ -7,6 +7,7 @@ import app.cash.paparazzi.SnapshotHandler
 import app.cash.paparazzi.SnapshotVerifier
 import app.cash.paparazzi.TestName
 import app.cash.paparazzi.detectEnvironment
+import app.cash.paparazzi.detectMaxPercentDifferenceDefault
 import com.android.ide.common.rendering.api.SessionParams
 import sergio.sastre.composable.preview.scanner.android.AndroidPreviewInfo
 import sergio.sastre.composable.preview.scanner.core.preview.ComposablePreview
@@ -23,7 +24,6 @@ object PaparazziPreviewRule {
             true -> MAX_API_LEVEL
             false -> previewInfo.apiLevel
         }
-//        val tolerance = preview.getAnnotation<PaparazziConfig>()?.maxPercentDifference ?: 0.0
         return Paparazzi(
             environment = detectEnvironment().copy(compileSdkVersion = previewApiLevel),
             supportsRtl = true,
@@ -37,7 +37,7 @@ object PaparazziPreviewRule {
                 true -> PreviewSnapshotVerifier(0.0)
                 false -> PreviewHtmlReportWriter()
             },
-            maxPercentDifference = 0.0,
+            maxPercentDifference = detectMaxPercentDifferenceDefault(),
         )
     }
 }
@@ -81,7 +81,7 @@ private class PreviewSnapshotVerifier(
 
 private class PreviewHtmlReportWriter : SnapshotHandler {
     private val snapshotHandler = HtmlReportWriter(
-        maxPercentDifference = 0.0,
+        maxPercentDifference = detectMaxPercentDifferenceDefault(),
     )
 
     override fun newFrameHandler(
