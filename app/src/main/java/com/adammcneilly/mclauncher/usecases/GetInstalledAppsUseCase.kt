@@ -25,16 +25,17 @@ class GetInstalledAppsUseCaseImpl @Inject constructor(
         val profiles = launcherApps.profiles
 
         return profiles.associate { userHandle ->
-            val userInfo = launcherApps.getLauncherUserInfo(userHandle)
-            val profileType = UserProfileType.fromLauncherUserInfo(userInfo)
-            profileType to getAppsForUserHandle(userHandle)
+            getAppsForUserHandle(userHandle)
         }
     }
 
     private fun getAppsForUserHandle(
         userHandle: UserHandle,
-    ): List<App> {
-        return launcherApps
+    ): Pair<UserProfileType, List<App>> {
+        val userInfo = launcherApps.getLauncherUserInfo(userHandle)
+        val profileType = UserProfileType.fromLauncherUserInfo(userInfo)
+
+        return profileType to launcherApps
             .getActivityList(
                 null,
                 userHandle,
@@ -42,7 +43,10 @@ class GetInstalledAppsUseCaseImpl @Inject constructor(
             .filter { launcherActivityInfo ->
                 launcherActivityInfo.activityInfo.packageName != selfPackageName
             }.map { installedApp ->
-                App(installedApp)
+                App(
+                    profileType = profileType,
+                    launcherApp = installedApp,
+                )
             }.sortedBy { app ->
                 app.name
             }.toList()
