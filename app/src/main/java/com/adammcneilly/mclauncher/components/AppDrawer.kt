@@ -81,6 +81,7 @@ fun AppDrawerSingleAccountPreview() {
             name = "App $index",
             packageName = "test.package.$index",
             icon = icon,
+            profileType = UserProfileType.Personal,
         )
     }
 
@@ -104,6 +105,7 @@ fun AppDrawerMultipleAccountPreview() {
             name = "App $index",
             packageName = "test.package.$index",
             icon = icon,
+            profileType = UserProfileType.Personal,
         )
     }
 
