@@ -98,4 +98,10 @@ fun AppGridItemPreview(
 
 private class UserProfileTypePreviewParameterProvider : PreviewParameterProvider<UserProfileType> {
     override val values = UserProfileType.entries.asSequence()
+
+    override fun getDisplayName(
+        index: Int,
+    ): String {
+        return UserProfileType.entries[index].name
+    }
 }
