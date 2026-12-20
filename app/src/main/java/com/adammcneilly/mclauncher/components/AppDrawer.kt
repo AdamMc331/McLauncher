@@ -73,7 +73,7 @@ fun AppDrawer(
 
 @Composable
 @PreviewLightDark
-private fun AppDrawerSingleAccountPreview() {
+fun AppDrawerSingleAccountPreview() {
     val icon = LocalContext.current.resources.getDrawable(R.drawable.ic_launcher_background, null)
 
     val apps = List(10) { index ->
@@ -96,7 +96,7 @@ private fun AppDrawerSingleAccountPreview() {
 
 @Composable
 @PreviewLightDark
-private fun AppDrawerMultipleAccountPreview() {
+fun AppDrawerMultipleAccountPreview() {
     val icon = LocalContext.current.resources.getDrawable(R.drawable.ic_launcher_background, null)
 
     val apps = List(10) { index ->
