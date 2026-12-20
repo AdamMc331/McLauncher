@@ -29,6 +29,7 @@ okhttp = "5.5.1"
 paparazzi = "2.0.0-alpha06"
 retrofit = "3.0.0"
 room = "2.8.5"
+testParameterInjector = "1.25"
 
 [libraries]
 accompanist-drawablepainter = { module = "com.google.accompanist:accompanist-drawablepainter", version.ref = "accompanistDrawablepainter" }
@@ -69,6 +70,7 @@ square-moshi-kotlin-codegen = { module = "com.squareup.moshi:moshi-kotlin-codege
 square-okhttp-logging-interceptor = { module = "com.squareup.okhttp3:logging-interceptor", version.ref = "okhttp" }
 square-retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
 square-retrofit-converter-moshi = { module = "com.squareup.retrofit2:converter-moshi", version.ref = "retrofit"}
+test-parameter-injector = { module = "com.google.testparameterinjector:test-parameter-injector", version.ref = "testParameterInjector" }
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
