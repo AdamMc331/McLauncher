@@ -41,8 +41,9 @@ class ComposePreviewTests(
 
             CompositionLocalProvider(
                 LocalConfiguration provides configuration,
-            ) { }
-            preview()
+            ) {
+                preview()
+            }
         }
     }
 }
