@@ -1,5 +1,7 @@
 package com.adammcneilly.mclauncher
 
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.ui.platform.LocalConfiguration
 import app.cash.paparazzi.Paparazzi
 import com.google.testing.junit.testparameterinjector.TestParameter
 import com.google.testing.junit.testparameterinjector.TestParameterInjector
@@ -34,6 +36,12 @@ class ComposePreviewTests(
         val screenshotId = AndroidPreviewScreenshotIdBuilder(preview).build()
 
         paparazzi.snapshot(name = screenshotId) {
+            val configuration = LocalConfiguration.current
+            configuration.uiMode = preview.previewInfo.uiMode
+
+            CompositionLocalProvider(
+                LocalConfiguration provides configuration,
+            ) { }
             preview()
         }
     }
