@@ -14,17 +14,21 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.adammcneilly.mclauncher.R
 import com.adammcneilly.mclauncher.models.App
-import com.adammcneilly.mclauncher.models.UserProfileType
+import com.adammcneilly.mclauncher.models.Profile
 import com.adammcneilly.mclauncher.theme.McLauncherTheme
 import kotlinx.coroutines.launch
 
 @Composable
 fun AppDrawer(
-    apps: Map<UserProfileType, List<App>>,
+    apps: List<App>,
     onAppClick: (App) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val profileTypes = apps.keys.toList()
+    val appsByType = apps.groupBy { app ->
+        app.profileType
+    }
+
+    val profileTypes = appsByType.keys.toList()
 
     val scope = rememberCoroutineScope()
 
@@ -60,7 +64,7 @@ fun AppDrawer(
             HorizontalPager(
                 state = pagerState,
             ) { page ->
-                val apps = apps[profileTypes[page]].orEmpty()
+                val apps = appsByType[profileTypes[page]].orEmpty()
 
                 AppGrid(
                     apps = apps,
@@ -81,15 +85,13 @@ fun AppDrawerSingleAccountPreview() {
             name = "App $index",
             packageName = "test.package.$index",
             icon = icon,
-            profileType = UserProfileType.Personal,
+            profileType = Profile.Type.Personal,
         )
     }
 
     McLauncherTheme {
         AppDrawer(
-            apps = mapOf(
-                UserProfileType.Personal to apps,
-            ),
+            apps = apps,
             onAppClick = {},
         )
     }
@@ -100,21 +102,27 @@ fun AppDrawerSingleAccountPreview() {
 fun AppDrawerMultipleAccountPreview() {
     val icon = LocalContext.current.resources.getDrawable(R.drawable.ic_launcher_background, null)
 
-    val apps = List(10) { index ->
+    val personalApps = List(10) { index ->
         App(
             name = "App $index",
             packageName = "test.package.$index",
             icon = icon,
-            profileType = UserProfileType.Personal,
+            profileType = Profile.Type.Personal,
+        )
+    }
+
+    val workApps = List(10) { index ->
+        App(
+            name = "App $index",
+            packageName = "test.package.$index",
+            icon = icon,
+            profileType = Profile.Type.Work,
         )
     }
 
     McLauncherTheme {
         AppDrawer(
-            apps = mapOf(
-                UserProfileType.Personal to apps,
-                UserProfileType.Work to apps,
-            ),
+            apps = personalApps + workApps,
             onAppClick = {},
         )
     }

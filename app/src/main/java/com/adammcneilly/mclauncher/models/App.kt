@@ -19,10 +19,10 @@ data class App(
     val name: String,
     val packageName: String,
     val icon: Drawable,
-    val profileType: UserProfileType,
+    val profileType: Profile.Type,
 ) {
     constructor(
-        profileType: UserProfileType,
+        profileType: Profile.Type,
         launcherApp: LauncherActivityInfo,
     ) : this(
         name = launcherApp.label.toString(),
@@ -32,9 +32,9 @@ data class App(
     )
 
     val profileTypeIcon: ImageVector? = when (profileType) {
-        UserProfileType.Personal -> null
-        UserProfileType.Work -> Icons.Default.Work
-        UserProfileType.Private -> Icons.Default.Lock
-        UserProfileType.Clone -> null
+        Profile.Type.Personal -> null
+        Profile.Type.Work -> Icons.Default.Work
+        Profile.Type.Private -> Icons.Default.Lock
+        Profile.Type.Clone -> null
     }
 }

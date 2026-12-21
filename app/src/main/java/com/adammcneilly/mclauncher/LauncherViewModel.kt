@@ -1,19 +1,14 @@
 package com.adammcneilly.mclauncher
 
 import androidx.lifecycle.ViewModel
-import androidx.lifecycle.viewModelScope
 import com.adammcneilly.mclauncher.datetime.DateTimeProvider
 import com.adammcneilly.mclauncher.models.App
-import com.adammcneilly.mclauncher.models.UserProfileType
+import com.adammcneilly.mclauncher.models.Profile
 import com.adammcneilly.mclauncher.usecases.GetInstalledAppsUseCase
 import com.adammcneilly.mclauncher.usecases.LaunchAppUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
 import java.time.LocalDateTime
 import javax.inject.Inject
 
@@ -30,20 +25,10 @@ class LauncherViewModel
         private val getInstalledAppsUseCase: GetInstalledAppsUseCase,
         private val launchAppUseCase: LaunchAppUseCase,
         private val dateTimeProvider: DateTimeProvider,
+        private val profileManager: ProfileManager,
     ) : ViewModel() {
-        private val mutableApps = MutableStateFlow<Map<UserProfileType, List<App>>>(emptyMap())
-        val apps: StateFlow<Map<UserProfileType, List<App>>> = mutableApps.asStateFlow()
-
-        init {
-            refreshApps()
-        }
-
-        fun refreshApps() {
-            viewModelScope.launch {
-                withContext(Dispatchers.IO) {
-                    mutableApps.value = getInstalledAppsUseCase.invoke()
-                }
-            }
+        val appsByProfile: Flow<Map<Profile, List<App>>> = profileManager.profiles.map { profiles ->
+            profiles.associateWith { profile -> getInstalledAppsUseCase.invoke(profile) }
         }
 
         fun launchApp(

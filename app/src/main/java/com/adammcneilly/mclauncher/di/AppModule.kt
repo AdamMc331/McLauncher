@@ -1,5 +1,7 @@
 package com.adammcneilly.mclauncher.di
 
+import com.adammcneilly.mclauncher.ProfileManager
+import com.adammcneilly.mclauncher.ProfileManagerImpl
 import com.adammcneilly.mclauncher.datetime.DateTimeProvider
 import com.adammcneilly.mclauncher.datetime.SystemDateTimeProvider
 import com.adammcneilly.mclauncher.usecases.GetInstalledAppsUseCase
@@ -35,4 +37,10 @@ abstract class AppModule {
     abstract fun bindsDateTimeProvider(
         impl: SystemDateTimeProvider,
     ): DateTimeProvider
+
+    @Singleton
+    @Binds
+    abstract fun bindsProfileManager(
+        impl: ProfileManagerImpl,
+    ): ProfileManager
 }
