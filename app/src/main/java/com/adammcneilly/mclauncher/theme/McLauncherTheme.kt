@@ -20,6 +20,7 @@ fun McLauncherTheme(
 
     MaterialTheme(
         colorScheme = colorScheme,
+        typography = launcherTypography,
         content = content,
     )
 }
