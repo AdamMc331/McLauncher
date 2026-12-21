@@ -34,6 +34,24 @@ class ProfileRepositoryImpl @Inject constructor(
         observeProfileBroadcasts(context)
     }
 
+    fun pauseProfile(
+        profile: Profile,
+    ) {
+        userManager.requestQuietModeEnabled(
+            true,
+            profile.userHandle,
+        )
+    }
+
+    fun unpauseProfile(
+        profile: Profile,
+    ) {
+        userManager.requestQuietModeEnabled(
+            false,
+            profile.userHandle,
+        )
+    }
+
     /**
      * Creates a [BroadcastReceiver] to listen to any broadcast events that imply we need to
      * update the current [profiles].
@@ -70,11 +88,15 @@ class ProfileRepositoryImpl @Inject constructor(
         val profiles = userManager.userProfiles.map { userHandle ->
             val userInfo = launcherApps.getLauncherUserInfo(userHandle)
             val profileType = Profile.Type.fromLauncherUserInfo(userInfo)
+            val paused = !userManager.isUserUnlocked(userHandle)
             Profile(
                 userHandle = userHandle,
                 type = profileType,
+                paused = paused,
             )
         }
+
+        println("ADAMLOG - PROFILES: $profiles")
 
         mutableProfiles.update {
             profiles
