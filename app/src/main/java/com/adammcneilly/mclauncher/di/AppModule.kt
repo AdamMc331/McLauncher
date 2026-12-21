@@ -1,11 +1,11 @@
 package com.adammcneilly.mclauncher.di
 
-import com.adammcneilly.mclauncher.ProfileManager
-import com.adammcneilly.mclauncher.ProfileManagerImpl
 import com.adammcneilly.mclauncher.datetime.DateTimeProvider
 import com.adammcneilly.mclauncher.datetime.SystemDateTimeProvider
-import com.adammcneilly.mclauncher.usecases.GetInstalledAppsUseCase
-import com.adammcneilly.mclauncher.usecases.GetInstalledAppsUseCaseImpl
+import com.adammcneilly.mclauncher.repositories.AppsRepository
+import com.adammcneilly.mclauncher.repositories.AppsRepositoryImpl
+import com.adammcneilly.mclauncher.repositories.ProfileRepository
+import com.adammcneilly.mclauncher.repositories.ProfileRepositoryImpl
 import com.adammcneilly.mclauncher.usecases.LaunchAppUseCase
 import com.adammcneilly.mclauncher.usecases.LaunchAppUseCaseImpl
 import dagger.Binds
@@ -22,12 +22,6 @@ import javax.inject.Singleton
 abstract class AppModule {
     @Singleton
     @Binds
-    abstract fun bindsGetLaunchableAppsUseCase(
-        impl: GetInstalledAppsUseCaseImpl,
-    ): GetInstalledAppsUseCase
-
-    @Singleton
-    @Binds
     abstract fun bindsLaunchAppUseCase(
         impl: LaunchAppUseCaseImpl,
     ): LaunchAppUseCase
@@ -40,7 +34,13 @@ abstract class AppModule {
 
     @Singleton
     @Binds
-    abstract fun bindsProfileManager(
-        impl: ProfileManagerImpl,
-    ): ProfileManager
+    abstract fun bindsProfileRepository(
+        impl: ProfileRepositoryImpl,
+    ): ProfileRepository
+
+    @Singleton
+    @Binds
+    abstract fun bindsAppRepository(
+        impl: AppsRepositoryImpl,
+    ): AppsRepository
 }

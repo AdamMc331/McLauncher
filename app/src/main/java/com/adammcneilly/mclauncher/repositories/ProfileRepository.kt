@@ -1,4 +1,4 @@
-package com.adammcneilly.mclauncher
+package com.adammcneilly.mclauncher.repositories
 
 import android.content.BroadcastReceiver
 import android.content.Context
@@ -11,32 +11,43 @@ import com.adammcneilly.mclauncher.models.Profile
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
-interface ProfileManager {
-    val profiles: Flow<List<Profile>>
+interface ProfileRepository {
+    val profiles: StateFlow<List<Profile>>
 }
 
-class ProfileManagerImpl @Inject constructor(
+class ProfileRepositoryImpl @Inject constructor(
     @ApplicationContext context: Context,
-) : ProfileManager {
+) : ProfileRepository {
     private val userManager = requireNotNull(context.getSystemService<UserManager>())
     private val launcherApps = requireNotNull(context.getSystemService<LauncherApps>())
 
     private val mutableProfiles = MutableStateFlow<List<Profile>>(emptyList())
-    override val profiles: Flow<List<Profile>> = mutableProfiles.asStateFlow()
+    override val profiles = mutableProfiles.asStateFlow()
 
     init {
-        loadProfiles()
+        fetchProfiles()
 
+        observeProfileBroadcasts(context)
+    }
+
+    /**
+     * Creates a [BroadcastReceiver] to listen to any broadcast events that imply we need to
+     * update the current [profiles].
+     */
+    private fun observeProfileBroadcasts(
+        context: Context,
+    ) {
         val loadProfilesReceiver = object : BroadcastReceiver() {
             override fun onReceive(
                 context: Context?,
                 intent: Intent?,
             ) {
-                loadProfiles()
+                fetchProfiles()
             }
         }
 
@@ -56,7 +67,7 @@ class ProfileManagerImpl @Inject constructor(
         )
     }
 
-    private fun loadProfiles() {
+    private fun fetchProfiles() {
         val profiles = userManager.userProfiles.map { userHandle ->
             val userInfo = launcherApps.getLauncherUserInfo(userHandle)
             val profileType = Profile.Type.fromLauncherUserInfo(userInfo)
@@ -65,8 +76,6 @@ class ProfileManagerImpl @Inject constructor(
                 type = profileType,
             )
         }
-
-        println("ADAMLOG - FOUND PROFILES: $profiles")
 
         mutableProfiles.update {
             profiles

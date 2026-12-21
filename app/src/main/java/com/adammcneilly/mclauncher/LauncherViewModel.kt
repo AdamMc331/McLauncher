@@ -3,12 +3,9 @@ package com.adammcneilly.mclauncher
 import androidx.lifecycle.ViewModel
 import com.adammcneilly.mclauncher.datetime.DateTimeProvider
 import com.adammcneilly.mclauncher.models.App
-import com.adammcneilly.mclauncher.models.Profile
-import com.adammcneilly.mclauncher.usecases.GetInstalledAppsUseCase
+import com.adammcneilly.mclauncher.repositories.AppsRepository
 import com.adammcneilly.mclauncher.usecases.LaunchAppUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.map
 import java.time.LocalDateTime
 import javax.inject.Inject
 
@@ -22,14 +19,11 @@ import javax.inject.Inject
 class LauncherViewModel
     @Inject
     constructor(
-        private val getInstalledAppsUseCase: GetInstalledAppsUseCase,
         private val launchAppUseCase: LaunchAppUseCase,
         private val dateTimeProvider: DateTimeProvider,
-        private val profileManager: ProfileManager,
+        appsRepository: AppsRepository,
     ) : ViewModel() {
-        val appsByProfile: Flow<Map<Profile, List<App>>> = profileManager.profiles.map { profiles ->
-            profiles.associateWith { profile -> getInstalledAppsUseCase.invoke(profile) }
-        }
+        val apps = appsRepository.apps
 
         fun launchApp(
             app: App,
