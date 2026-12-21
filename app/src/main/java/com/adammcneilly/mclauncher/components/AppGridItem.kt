@@ -23,7 +23,7 @@ import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.adammcneilly.mclauncher.R
 import com.adammcneilly.mclauncher.models.App
-import com.adammcneilly.mclauncher.models.UserProfileType
+import com.adammcneilly.mclauncher.models.Profile
 import com.adammcneilly.mclauncher.theme.McLauncherTheme
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 
@@ -80,7 +80,7 @@ fun AppGridItem(
 @Preview
 @Composable
 fun AppGridItemPreview(
-    @PreviewParameter(UserProfileTypePreviewParameterProvider::class) profileType: UserProfileType,
+    @PreviewParameter(ProfileTypePreviewParameterProvider::class) profileType: Profile.Type,
 ) {
     val app = App(
         name = "Test App",
@@ -96,12 +96,12 @@ fun AppGridItemPreview(
     }
 }
 
-private class UserProfileTypePreviewParameterProvider : PreviewParameterProvider<UserProfileType> {
-    override val values = UserProfileType.entries.asSequence()
+private class ProfileTypePreviewParameterProvider : PreviewParameterProvider<Profile.Type> {
+    override val values = Profile.Type.entries.asSequence()
 
     override fun getDisplayName(
         index: Int,
     ): String {
-        return UserProfileType.entries[index].name
+        return Profile.Type.entries[index].name
     }
 }
