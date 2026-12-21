@@ -96,8 +96,6 @@ class ProfileRepositoryImpl @Inject constructor(
             )
         }
 
-        println("ADAMLOG - PROFILES: $profiles")
-
         mutableProfiles.update {
             profiles
         }
