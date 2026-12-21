@@ -5,11 +5,11 @@ import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
-import com.adammcneilly.mclauncher.models.Profile
+import com.adammcneilly.mclauncher.displaymodels.ProfileDisplayModel
 
 @Composable
 fun ProfileTypeTabRow(
-    profileTypes: List<Profile.Type>,
+    profiles: List<ProfileDisplayModel>,
     selectedTabIndex: Int,
     onTabClick: (Int) -> Unit,
     modifier: Modifier = Modifier,
@@ -18,7 +18,7 @@ fun ProfileTypeTabRow(
         selectedTabIndex = selectedTabIndex,
         modifier = modifier,
     ) {
-        profileTypes.forEachIndexed { index, profileType ->
+        profiles.forEachIndexed { index, profileType ->
             Tab(
                 selected = (selectedTabIndex == index),
                 onClick = {

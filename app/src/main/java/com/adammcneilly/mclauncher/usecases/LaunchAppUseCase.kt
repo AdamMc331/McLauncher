@@ -2,13 +2,12 @@ package com.adammcneilly.mclauncher.usecases
 
 import android.content.Context
 import android.content.Intent
-import com.adammcneilly.mclauncher.models.App
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 interface LaunchAppUseCase {
     operator fun invoke(
-        app: App,
+        packageName: String,
     )
 }
 
@@ -18,9 +17,9 @@ class LaunchAppUseCaseImpl @Inject constructor(
     private val packageManager = context.packageManager
 
     override fun invoke(
-        app: App,
+        packageName: String,
     ) {
-        val launchIntent = packageManager.getLaunchIntentForPackage(app.packageName) ?: return
+        val launchIntent = packageManager.getLaunchIntentForPackage(packageName) ?: return
         launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         context.startActivity(launchIntent)
     }
