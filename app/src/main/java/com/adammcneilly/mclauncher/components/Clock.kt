@@ -20,10 +20,10 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.adammcneilly.mclauncher.theme.goldmanFontFamily
 import java.time.LocalDateTime
 import java.time.format.DateTimeFormatter
 
@@ -96,14 +96,13 @@ fun Clock(
                 style = MaterialTheme.typography.displayLargeEmphasized.copy(
                     lineHeight = 75.sp,
                 ),
+                textAlign = TextAlign.Center,
                 fontSize = 100.sp,
-                fontFamily = goldmanFontFamily,
             )
 
             Text(
                 text = dateText,
                 style = MaterialTheme.typography.titleMediumEmphasized,
-                fontFamily = goldmanFontFamily,
             )
         }
     }
