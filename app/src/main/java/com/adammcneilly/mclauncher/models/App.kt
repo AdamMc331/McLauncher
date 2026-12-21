@@ -2,10 +2,6 @@ package com.adammcneilly.mclauncher.models
 
 import android.content.pm.LauncherActivityInfo
 import android.graphics.drawable.Drawable
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.Work
-import androidx.compose.ui.graphics.vector.ImageVector
 
 /**
  * Defines a user application that can be launched from our launcher application.
@@ -19,22 +15,15 @@ data class App(
     val name: String,
     val packageName: String,
     val icon: Drawable,
-    val profileType: Profile.Type,
+    val profile: Profile,
 ) {
     constructor(
-        profileType: Profile.Type,
+        profile: Profile,
         launcherApp: LauncherActivityInfo,
     ) : this(
         name = launcherApp.label.toString(),
         icon = launcherApp.getIcon(0),
         packageName = launcherApp.activityInfo.packageName,
-        profileType = profileType,
+        profile = profile,
     )
-
-    val profileTypeIcon: ImageVector? = when (profileType) {
-        Profile.Type.Personal -> null
-        Profile.Type.Work -> Icons.Default.Work
-        Profile.Type.Private -> Icons.Default.Lock
-        Profile.Type.Clone -> null
-    }
 }

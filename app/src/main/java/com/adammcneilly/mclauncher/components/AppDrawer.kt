@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Work
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -13,32 +15,29 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.adammcneilly.mclauncher.R
-import com.adammcneilly.mclauncher.models.App
+import com.adammcneilly.mclauncher.displaymodels.AppDisplayModel
+import com.adammcneilly.mclauncher.displaymodels.ProfileDisplayModel
 import com.adammcneilly.mclauncher.models.Profile
 import com.adammcneilly.mclauncher.theme.McLauncherTheme
 import kotlinx.coroutines.launch
 
 @Composable
 fun AppDrawer(
-    apps: List<App>,
-    onAppClick: (App) -> Unit,
+    apps: List<AppDisplayModel>,
+    onAppClick: (AppDisplayModel) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val appsByType = apps.groupBy { app ->
-        app.profileType
-    }
-
-    val profileTypes = appsByType.keys.toList()
-
     val scope = rememberCoroutineScope()
 
-    val pagerState = rememberPagerState {
-        profileTypes.size
+    val profiles = apps.map(AppDisplayModel::profile).distinct()
+
+    val profilePagerState = rememberPagerState {
+        profiles.size
     }
 
     val selectedTabIndex = remember {
         derivedStateOf {
-            pagerState.currentPage
+            profilePagerState.currentPage
         }
     }
 
@@ -49,22 +48,25 @@ fun AppDrawer(
             modifier = Modifier
                 .statusBarsPadding(),
         ) {
-            if (profileTypes.size > 1) {
+            if (profiles.size > 1) {
                 ProfileTypeTabRow(
-                    profileTypes = profileTypes,
+                    profiles = profiles,
                     selectedTabIndex = selectedTabIndex.value,
                     onTabClick = { index ->
                         scope.launch {
-                            pagerState.animateScrollToPage(index)
+                            profilePagerState.animateScrollToPage(index)
                         }
                     },
                 )
             }
 
             HorizontalPager(
-                state = pagerState,
+                state = profilePagerState,
             ) { page ->
-                val apps = appsByType[profileTypes[page]].orEmpty()
+                val profile = profiles[page]
+                val apps = apps.filter { app ->
+                    app.profile == profile
+                }
 
                 AppGrid(
                     apps = apps,
@@ -81,11 +83,15 @@ fun AppDrawerSingleAccountPreview() {
     val icon = LocalContext.current.resources.getDrawable(R.drawable.ic_launcher_background, null)
 
     val apps = List(10) { index ->
-        App(
+        AppDisplayModel(
             name = "App $index",
             packageName = "test.package.$index",
             icon = icon,
-            profileType = Profile.Type.Personal,
+            profileTypeIcon = null,
+            ProfileDisplayModel(
+                name = Profile.Type.Personal.name,
+                paused = false,
+            ),
         )
     }
 
@@ -103,26 +109,36 @@ fun AppDrawerMultipleAccountPreview() {
     val icon = LocalContext.current.resources.getDrawable(R.drawable.ic_launcher_background, null)
 
     val personalApps = List(10) { index ->
-        App(
+        AppDisplayModel(
             name = "App $index",
             packageName = "test.package.$index",
             icon = icon,
-            profileType = Profile.Type.Personal,
+            profileTypeIcon = null,
+            ProfileDisplayModel(
+                name = Profile.Type.Personal.name,
+                paused = false,
+            ),
         )
     }
 
     val workApps = List(10) { index ->
-        App(
+        AppDisplayModel(
             name = "App $index",
             packageName = "test.package.$index",
             icon = icon,
-            profileType = Profile.Type.Work,
+            profileTypeIcon = Icons.Default.Work,
+            ProfileDisplayModel(
+                name = Profile.Type.Work.name,
+                paused = false,
+            ),
         )
     }
 
+    val apps = personalApps + workApps
+
     McLauncherTheme {
         AppDrawer(
-            apps = personalApps + workApps,
+            apps = apps,
             onAppClick = {},
         )
     }

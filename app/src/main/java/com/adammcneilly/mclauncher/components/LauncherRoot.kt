@@ -33,7 +33,7 @@ fun LauncherRoot(
             LauncherPage.AppDrawer -> {
                 AppDrawer(
                     apps = viewModel.apps
-                        .collectAsStateWithLifecycle()
+                        .collectAsStateWithLifecycle(emptyList())
                         .value,
                     onAppClick = { app ->
                         viewModel.launchApp(app)

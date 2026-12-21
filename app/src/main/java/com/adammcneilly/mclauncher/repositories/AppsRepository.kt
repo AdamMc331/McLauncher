@@ -40,7 +40,7 @@ class AppsRepositoryImpl @Inject constructor(
                     launcherActivityInfo.activityInfo.packageName != selfPackageName
                 }.map { installedApp ->
                     App(
-                        profileType = profile.type,
+                        profile = profile,
                         launcherApp = installedApp,
                     )
                 }.sortedBy { app ->

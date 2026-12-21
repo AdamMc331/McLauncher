@@ -7,6 +7,7 @@ import android.os.UserManager
 data class Profile(
     val userHandle: UserHandle,
     val type: Type,
+    val paused: Boolean = false,
 ) {
     enum class Type {
         Personal,
