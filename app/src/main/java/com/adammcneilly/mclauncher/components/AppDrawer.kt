@@ -6,7 +6,9 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Work
+import androidx.compose.material3.Button
 import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
@@ -25,6 +27,7 @@ import kotlinx.coroutines.launch
 fun AppDrawer(
     apps: List<AppDisplayModel>,
     onAppClick: (AppDisplayModel) -> Unit,
+    onPauseChanged: (ProfileDisplayModel, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
@@ -64,13 +67,16 @@ fun AppDrawer(
                 state = profilePagerState,
             ) { page ->
                 val profile = profiles[page]
+
                 val apps = apps.filter { app ->
                     app.profile == profile
                 }
 
                 AppGrid(
+                    profile = profile,
                     apps = apps,
                     onAppClick = onAppClick,
+                    onPauseChanged = onPauseChanged,
                 )
             }
         }
@@ -99,6 +105,7 @@ fun AppDrawerSingleAccountPreview() {
         AppDrawer(
             apps = apps,
             onAppClick = {},
+            onPauseChanged = { _, _ -> },
         )
     }
 }
@@ -140,6 +147,7 @@ fun AppDrawerMultipleAccountPreview() {
         AppDrawer(
             apps = apps,
             onAppClick = {},
+            onPauseChanged = { _, _ -> },
         )
     }
 }

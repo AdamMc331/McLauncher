@@ -7,21 +7,28 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBars
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.plus
 import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.adammcneilly.mclauncher.displaymodels.AppDisplayModel
+import com.adammcneilly.mclauncher.displaymodels.ProfileDisplayModel
 
 private const val APP_GRID_COLUMNS = 4
 
 @Composable
 fun AppGrid(
+    profile: ProfileDisplayModel,
     apps: List<AppDisplayModel>,
     onAppClick: (AppDisplayModel) -> Unit,
+    onPauseChanged: (ProfileDisplayModel, Boolean) -> Unit,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(APP_GRID_COLUMNS),
@@ -33,19 +40,40 @@ fun AppGrid(
         modifier = Modifier
             .fillMaxSize(),
     ) {
-        items(
-            items = apps,
-            key = { app ->
-                "${app.packageName}.${app.name}"
-            },
-        ) { app ->
-            AppGridItem(
-                app = app,
-                modifier = Modifier
-                    .clickable {
-                        onAppClick.invoke(app)
+        if (profile.paused) {
+            item(
+                span = {
+                    GridItemSpan(maxLineSpan)
+                }
+            ) {
+                Button(
+                    onClick = {
+                        onPauseChanged(profile, true)
                     },
-            )
+                    modifier = Modifier
+                        .padding(horizontal = 16.dp)
+                ) {
+                    val name = profile.name
+                    Text(
+                        text = "Unpause $name Apps",
+                    )
+                }
+            }
+        } else {
+            items(
+                items = apps,
+                key = { app ->
+                    "${app.packageName}.${app.name}"
+                },
+            ) { app ->
+                AppGridItem(
+                    app = app,
+                    modifier = Modifier
+                        .clickable {
+                            onAppClick.invoke(app)
+                        },
+                )
+            }
         }
     }
 }

@@ -38,6 +38,9 @@ fun LauncherRoot(
                     onAppClick = { app ->
                         viewModel.launchApp(app)
                     },
+                    onPauseChanged = { profile, paused ->
+                        viewModel.pauseProfile(profile, paused)
+                    }
                 )
             }
         }
