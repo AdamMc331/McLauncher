@@ -19,7 +19,7 @@ interface ProfileRepository {
     val profiles: StateFlow<List<Profile>>
 
     fun pauseProfile(
-        profile: Profile,
+        serialNumber: Long,
         pause: Boolean,
     )
 }
@@ -40,13 +40,21 @@ class ProfileRepositoryImpl @Inject constructor(
     }
 
     override fun pauseProfile(
-        profile: Profile,
+        serialNumber: Long,
         pause: Boolean,
     ) {
-        userManager.requestQuietModeEnabled(
-            !pause,
-            profile.userHandle,
-        )
+        val profile = profiles.value.find { profile ->
+            profile.serialNumber == serialNumber
+        }
+
+        if (profile != null) {
+            userManager.requestQuietModeEnabled(
+                !pause,
+                profile.userHandle,
+            )
+        } else {
+            println("Invalid serial number: $serialNumber")
+        }
     }
 
     /**
@@ -86,10 +94,12 @@ class ProfileRepositoryImpl @Inject constructor(
             val userInfo = launcherApps.getLauncherUserInfo(userHandle)
             val profileType = Profile.Type.fromLauncherUserInfo(userInfo)
             val paused = !userManager.isUserUnlocked(userHandle)
+            val serialNumber = userManager.getSerialNumberForUser(userHandle)
             Profile(
                 userHandle = userHandle,
                 type = profileType,
                 paused = paused,
+                serialNumber = serialNumber,
             )
         }
 

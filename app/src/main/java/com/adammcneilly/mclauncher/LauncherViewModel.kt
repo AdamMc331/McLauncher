@@ -41,10 +41,10 @@ class LauncherViewModel
             profile: ProfileDisplayModel,
             paused: Boolean,
         ) {
-//        profileRepository.pauseProfile(
-//            profile,
-//            paused,
-//        )
+            profileRepository.pauseProfile(
+                serialNumber = profile.serialNumber,
+                pause = paused,
+            )
         }
 
         fun getCurrentTime(): LocalDateTime {

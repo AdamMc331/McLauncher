@@ -6,9 +6,7 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Work
-import androidx.compose.material3.Button
 import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
@@ -97,6 +95,7 @@ fun AppDrawerSingleAccountPreview() {
             ProfileDisplayModel(
                 name = Profile.Type.Personal.name,
                 paused = false,
+                serialNumber = 0L,
             ),
         )
     }
@@ -124,6 +123,7 @@ fun AppDrawerMultipleAccountPreview() {
             ProfileDisplayModel(
                 name = Profile.Type.Personal.name,
                 paused = false,
+                serialNumber = 0L,
             ),
         )
     }
@@ -137,6 +137,7 @@ fun AppDrawerMultipleAccountPreview() {
             ProfileDisplayModel(
                 name = Profile.Type.Work.name,
                 paused = false,
+                serialNumber = 0L,
             ),
         )
     }

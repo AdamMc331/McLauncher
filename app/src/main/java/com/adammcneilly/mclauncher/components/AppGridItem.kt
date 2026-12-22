@@ -94,6 +94,7 @@ fun AppGridItemPreview(
         profile = ProfileDisplayModel(
             name = Profile.Type.Personal.name,
             paused = false,
+            serialNumber = 0L,
         ),
     )
 

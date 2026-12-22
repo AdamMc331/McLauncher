@@ -40,7 +40,7 @@ fun LauncherRoot(
                     },
                     onPauseChanged = { profile, paused ->
                         viewModel.pauseProfile(profile, paused)
-                    }
+                    },
                 )
             }
         }

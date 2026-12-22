@@ -40,22 +40,28 @@ fun AppGrid(
         modifier = Modifier
             .fillMaxSize(),
     ) {
-        if (profile.paused) {
+        if (profile.name == "Work") {
             item(
                 span = {
                     GridItemSpan(maxLineSpan)
-                }
+                },
             ) {
                 Button(
                     onClick = {
-                        onPauseChanged(profile, true)
+                        onPauseChanged(profile, !profile.paused)
                     },
                     modifier = Modifier
-                        .padding(horizontal = 16.dp)
+                        .padding(horizontal = 16.dp),
                 ) {
                     val name = profile.name
+                    val text = if (profile.paused) {
+                        "Unpause $name Apps"
+                    } else {
+                        "Pause $name Apps"
+                    }
+
                     Text(
-                        text = "Unpause $name Apps",
+                        text = text,
                     )
                 }
             }
