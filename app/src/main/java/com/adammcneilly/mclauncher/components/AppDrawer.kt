@@ -25,6 +25,7 @@ import kotlinx.coroutines.launch
 fun AppDrawer(
     apps: List<AppDisplayModel>,
     onAppClick: (AppDisplayModel) -> Unit,
+    onPauseChanged: (ProfileDisplayModel, Boolean) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
@@ -64,13 +65,16 @@ fun AppDrawer(
                 state = profilePagerState,
             ) { page ->
                 val profile = profiles[page]
+
                 val apps = apps.filter { app ->
                     app.profile == profile
                 }
 
                 AppGrid(
+                    profile = profile,
                     apps = apps,
                     onAppClick = onAppClick,
+                    onPauseChanged = onPauseChanged,
                 )
             }
         }
@@ -91,6 +95,7 @@ fun AppDrawerSingleAccountPreview() {
             ProfileDisplayModel(
                 name = Profile.Type.Personal.name,
                 paused = false,
+                serialNumber = 0L,
             ),
         )
     }
@@ -99,6 +104,7 @@ fun AppDrawerSingleAccountPreview() {
         AppDrawer(
             apps = apps,
             onAppClick = {},
+            onPauseChanged = { _, _ -> },
         )
     }
 }
@@ -117,6 +123,7 @@ fun AppDrawerMultipleAccountPreview() {
             ProfileDisplayModel(
                 name = Profile.Type.Personal.name,
                 paused = false,
+                serialNumber = 0L,
             ),
         )
     }
@@ -130,6 +137,7 @@ fun AppDrawerMultipleAccountPreview() {
             ProfileDisplayModel(
                 name = Profile.Type.Work.name,
                 paused = false,
+                serialNumber = 0L,
             ),
         )
     }
@@ -140,6 +148,7 @@ fun AppDrawerMultipleAccountPreview() {
         AppDrawer(
             apps = apps,
             onAppClick = {},
+            onPauseChanged = { _, _ -> },
         )
     }
 }

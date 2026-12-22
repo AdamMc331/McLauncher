@@ -3,7 +3,9 @@ package com.adammcneilly.mclauncher
 import androidx.lifecycle.ViewModel
 import com.adammcneilly.mclauncher.datetime.DateTimeProvider
 import com.adammcneilly.mclauncher.displaymodels.AppDisplayModel
+import com.adammcneilly.mclauncher.displaymodels.ProfileDisplayModel
 import com.adammcneilly.mclauncher.repositories.AppsRepository
+import com.adammcneilly.mclauncher.repositories.ProfileRepository
 import com.adammcneilly.mclauncher.usecases.LaunchAppUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.map
@@ -20,6 +22,7 @@ import javax.inject.Inject
 class LauncherViewModel
     @Inject
     constructor(
+        private val profileRepository: ProfileRepository,
         private val launchAppUseCase: LaunchAppUseCase,
         private val dateTimeProvider: DateTimeProvider,
         appsRepository: AppsRepository,
@@ -32,6 +35,16 @@ class LauncherViewModel
             app: AppDisplayModel,
         ) {
             launchAppUseCase.invoke(app.packageName)
+        }
+
+        fun pauseProfile(
+            profile: ProfileDisplayModel,
+            paused: Boolean,
+        ) {
+            profileRepository.pauseProfile(
+                serialNumber = profile.serialNumber,
+                pause = paused,
+            )
         }
 
         fun getCurrentTime(): LocalDateTime {

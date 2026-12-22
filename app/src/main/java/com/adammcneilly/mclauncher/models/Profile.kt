@@ -8,6 +8,7 @@ data class Profile(
     val userHandle: UserHandle,
     val type: Type,
     val paused: Boolean,
+    val serialNumber: Long,
 ) {
     enum class Type {
         Personal,
