@@ -2,11 +2,10 @@ package com.adammcneilly.mclauncher
 
 import androidx.lifecycle.ViewModel
 import com.adammcneilly.mclauncher.datetime.DateTimeProvider
-import com.adammcneilly.mclauncher.displaymodels.AppDisplayModel
+import com.adammcneilly.mclauncher.models.LauncherApp
 import com.adammcneilly.mclauncher.repositories.AppsRepository
 import com.adammcneilly.mclauncher.usecases.LaunchAppUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
-import kotlinx.coroutines.flow.map
 import java.time.LocalDateTime
 import javax.inject.Inject
 
@@ -24,14 +23,12 @@ class LauncherViewModel
         private val dateTimeProvider: DateTimeProvider,
         appsRepository: AppsRepository,
     ) : ViewModel() {
-        val apps = appsRepository.apps.map { apps ->
-            apps.map(::AppDisplayModel)
-        }
+        val apps = appsRepository.apps
 
         fun launchApp(
-            app: AppDisplayModel,
+            app: LauncherApp,
         ) {
-            launchAppUseCase.invoke(app.packageName)
+            launchAppUseCase.invoke(app)
         }
 
         fun getCurrentTime(): LocalDateTime {

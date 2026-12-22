@@ -1,26 +1,31 @@
 package com.adammcneilly.mclauncher.usecases
 
 import android.content.Context
-import android.content.Intent
+import android.content.pm.LauncherApps
+import androidx.core.content.getSystemService
+import com.adammcneilly.mclauncher.models.LauncherApp
 import dagger.hilt.android.qualifiers.ApplicationContext
 import javax.inject.Inject
 
 interface LaunchAppUseCase {
     operator fun invoke(
-        packageName: String,
+        app: LauncherApp,
     )
 }
 
 class LaunchAppUseCaseImpl @Inject constructor(
-    @ApplicationContext private val context: Context,
+    @ApplicationContext context: Context,
 ) : LaunchAppUseCase {
-    private val packageManager = context.packageManager
+    private val launcherApps = requireNotNull(context.getSystemService<LauncherApps>())
 
     override fun invoke(
-        packageName: String,
+        app: LauncherApp,
     ) {
-        val launchIntent = packageManager.getLaunchIntentForPackage(packageName) ?: return
-        launchIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-        context.startActivity(launchIntent)
+        launcherApps.startMainActivity(
+            app.componentName,
+            app.user,
+            null,
+            null,
+        )
     }
 }

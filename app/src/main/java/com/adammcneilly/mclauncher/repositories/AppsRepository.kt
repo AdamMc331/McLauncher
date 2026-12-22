@@ -3,7 +3,7 @@ package com.adammcneilly.mclauncher.repositories
 import android.content.Context
 import android.content.pm.LauncherApps
 import androidx.core.content.getSystemService
-import com.adammcneilly.mclauncher.models.App
+import com.adammcneilly.mclauncher.models.LauncherApp
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -12,7 +12,7 @@ import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
 interface AppsRepository {
-    val apps: StateFlow<List<App>>
+    val apps: StateFlow<List<LauncherApp>>
 }
 
 class AppsRepositoryImpl @Inject constructor(
@@ -22,7 +22,7 @@ class AppsRepositoryImpl @Inject constructor(
     private val selfPackageName = context.packageName
     private val launcherApps = requireNotNull(context.getSystemService<LauncherApps>())
 
-    private val mutableApps = MutableStateFlow<List<App>>(emptyList())
+    private val mutableApps = MutableStateFlow<List<LauncherApp>>(emptyList())
     override val apps = mutableApps.asStateFlow()
 
     init {
@@ -39,12 +39,9 @@ class AppsRepositoryImpl @Inject constructor(
                 .filter { launcherActivityInfo ->
                     launcherActivityInfo.activityInfo.packageName != selfPackageName
                 }.map { installedApp ->
-                    App(
-                        profile = profile,
-                        launcherApp = installedApp,
-                    )
+                    LauncherApp(installedApp)
                 }.sortedBy { app ->
-                    app.name
+                    app.label
                 }.toList()
         }
 
