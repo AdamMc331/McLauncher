@@ -65,7 +65,9 @@ fun AppGrid(
                     )
                 }
             }
-        } else {
+        }
+
+        if (!profile.paused) {
             items(
                 items = apps,
                 key = { app ->
