@@ -17,6 +17,11 @@ import javax.inject.Inject
 
 interface ProfileRepository {
     val profiles: StateFlow<List<Profile>>
+
+    fun pauseProfile(
+        profile: Profile,
+        pause: Boolean,
+    )
 }
 
 class ProfileRepositoryImpl @Inject constructor(
@@ -34,20 +39,12 @@ class ProfileRepositoryImpl @Inject constructor(
         observeProfileBroadcasts(context)
     }
 
-    fun pauseProfile(
+    override fun pauseProfile(
         profile: Profile,
+        pause: Boolean,
     ) {
         userManager.requestQuietModeEnabled(
-            true,
-            profile.userHandle,
-        )
-    }
-
-    fun unpauseProfile(
-        profile: Profile,
-    ) {
-        userManager.requestQuietModeEnabled(
-            false,
+            !pause,
             profile.userHandle,
         )
     }

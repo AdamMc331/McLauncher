@@ -20,31 +20,34 @@ import javax.inject.Inject
  */
 @HiltViewModel
 class LauncherViewModel
-@Inject
-constructor(
-    private val profileRepository: ProfileRepository,
-    private val launchAppUseCase: LaunchAppUseCase,
-    private val dateTimeProvider: DateTimeProvider,
-    appsRepository: AppsRepository,
-) : ViewModel() {
-    val apps = appsRepository.apps.map { apps ->
-        apps.map(::AppDisplayModel)
-    }
+    @Inject
+    constructor(
+        private val profileRepository: ProfileRepository,
+        private val launchAppUseCase: LaunchAppUseCase,
+        private val dateTimeProvider: DateTimeProvider,
+        appsRepository: AppsRepository,
+    ) : ViewModel() {
+        val apps = appsRepository.apps.map { apps ->
+            apps.map(::AppDisplayModel)
+        }
 
-    fun launchApp(
-        app: AppDisplayModel,
-    ) {
-        launchAppUseCase.invoke(app.packageName)
-    }
+        fun launchApp(
+            app: AppDisplayModel,
+        ) {
+            launchAppUseCase.invoke(app.packageName)
+        }
 
-    fun pauseProfile(
-        profile: ProfileDisplayModel,
-        paused: Boolean,
-    ) {
-        profileRepository.
-    }
+        fun pauseProfile(
+            profile: ProfileDisplayModel,
+            paused: Boolean,
+        ) {
+//        profileRepository.pauseProfile(
+//            profile,
+//            paused,
+//        )
+        }
 
-    fun getCurrentTime(): LocalDateTime {
-        return dateTimeProvider.now()
+        fun getCurrentTime(): LocalDateTime {
+            return dateTimeProvider.now()
+        }
     }
-}
