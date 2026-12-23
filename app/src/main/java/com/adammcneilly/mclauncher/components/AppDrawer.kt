@@ -15,7 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.tooling.preview.PreviewLightDark
 import com.adammcneilly.mclauncher.R
-import com.adammcneilly.mclauncher.models.LauncherApp
+import com.adammcneilly.mclauncher.models.App
 import com.adammcneilly.mclauncher.models.Profile
 import com.adammcneilly.mclauncher.theme.McLauncherTheme
 import kotlinx.coroutines.launch
@@ -23,8 +23,8 @@ import kotlinx.coroutines.launch
 @Composable
 fun AppDrawer(
     profiles: List<Profile>,
-    apps: List<LauncherApp>,
-    onAppClick: (LauncherApp) -> Unit,
+    apps: List<App>,
+    onAppClick: (App) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
@@ -82,7 +82,7 @@ fun AppDrawerSingleAccountPreview() {
     val icon = LocalContext.current.resources.getDrawable(R.drawable.ic_launcher_background, null)
 
     val apps = List(10) { index ->
-        LauncherApp(
+        App(
             label = "App $index",
             icon = icon,
             user = UserHandle.getUserHandleForUid(0),
@@ -111,7 +111,7 @@ fun AppDrawerMultipleAccountPreview() {
     val icon = LocalContext.current.resources.getDrawable(R.drawable.ic_launcher_background, null)
 
     val apps = List(10) { index ->
-        LauncherApp(
+        App(
             label = "App $index",
             icon = icon,
             user = UserHandle.getUserHandleForUid(0),

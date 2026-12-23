@@ -2,7 +2,7 @@ package com.adammcneilly.mclauncher
 
 import androidx.lifecycle.ViewModel
 import com.adammcneilly.mclauncher.datetime.DateTimeProvider
-import com.adammcneilly.mclauncher.models.LauncherApp
+import com.adammcneilly.mclauncher.models.App
 import com.adammcneilly.mclauncher.repositories.AppRepository
 import com.adammcneilly.mclauncher.repositories.ProfileRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -27,7 +27,7 @@ class LauncherViewModel
         val apps = appRepository.apps
 
         fun launchApp(
-            app: LauncherApp,
+            app: App,
         ) {
             appRepository.launchApp(app)
         }

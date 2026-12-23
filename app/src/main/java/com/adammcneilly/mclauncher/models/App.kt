@@ -5,7 +5,7 @@ import android.content.pm.LauncherActivityInfo
 import android.graphics.drawable.Drawable
 import android.os.UserHandle
 
-data class LauncherApp(
+data class App(
     val label: String,
     val icon: Drawable,
     val user: UserHandle,

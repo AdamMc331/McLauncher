@@ -24,14 +24,14 @@ import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
 import com.adammcneilly.mclauncher.R
-import com.adammcneilly.mclauncher.models.LauncherApp
+import com.adammcneilly.mclauncher.models.App
 import com.adammcneilly.mclauncher.models.Profile
 import com.adammcneilly.mclauncher.theme.McLauncherTheme
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 
 @Composable
 fun AppGridItem(
-    app: LauncherApp,
+    app: App,
     profileType: Profile.Type,
     modifier: Modifier = Modifier,
 ) {
@@ -89,7 +89,7 @@ fun AppGridItemPreview(
 ) {
     val icon = LocalContext.current.resources.getDrawable(R.drawable.ic_launcher_background, null)
 
-    val app = LauncherApp(
+    val app = App(
         label = "Test App",
         icon = icon,
         user = UserHandle.getUserHandleForUid(0),
