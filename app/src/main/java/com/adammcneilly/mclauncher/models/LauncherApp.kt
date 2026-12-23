@@ -1,15 +1,22 @@
 package com.adammcneilly.mclauncher.models
 
+import android.content.ComponentName
 import android.content.pm.LauncherActivityInfo
+import android.graphics.drawable.Drawable
+import android.os.UserHandle
 
 data class LauncherApp(
-    private val launcherActivityInfo: LauncherActivityInfo,
+    val label: String,
+    val icon: Drawable,
+    val user: UserHandle,
+    val componentName: ComponentName,
 ) {
-    val label = launcherActivityInfo.label.toString()
-
-    val icon = launcherActivityInfo.getIcon(0)
-
-    val user = launcherActivityInfo.user
-
-    val componentName = launcherActivityInfo.componentName
+    constructor(
+        launcherActivityInfo: LauncherActivityInfo,
+    ) : this(
+        label = launcherActivityInfo.label.toString(),
+        icon = launcherActivityInfo.getIcon(0),
+        user = launcherActivityInfo.user,
+        componentName = launcherActivityInfo.componentName,
+    )
 }
