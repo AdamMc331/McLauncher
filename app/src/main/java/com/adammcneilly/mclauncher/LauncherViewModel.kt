@@ -4,6 +4,7 @@ import androidx.lifecycle.ViewModel
 import com.adammcneilly.mclauncher.datetime.DateTimeProvider
 import com.adammcneilly.mclauncher.models.LauncherApp
 import com.adammcneilly.mclauncher.repositories.AppsRepository
+import com.adammcneilly.mclauncher.repositories.ProfileRepository
 import com.adammcneilly.mclauncher.usecases.LaunchAppUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDateTime
@@ -22,7 +23,9 @@ class LauncherViewModel
         private val launchAppUseCase: LaunchAppUseCase,
         private val dateTimeProvider: DateTimeProvider,
         appsRepository: AppsRepository,
+        profileRepository: ProfileRepository,
     ) : ViewModel() {
+        val profiles = profileRepository.profiles
         val apps = appsRepository.apps
 
         fun launchApp(

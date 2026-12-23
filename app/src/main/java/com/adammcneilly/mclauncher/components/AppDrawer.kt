@@ -10,24 +10,18 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
-import com.adammcneilly.mclauncher.displaymodels.ProfileDisplayModel
 import com.adammcneilly.mclauncher.models.LauncherApp
+import com.adammcneilly.mclauncher.models.Profile
 import kotlinx.coroutines.launch
 
 @Composable
 fun AppDrawer(
+    profiles: List<Profile>,
     apps: List<LauncherApp>,
     onAppClick: (LauncherApp) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val scope = rememberCoroutineScope()
-
-    val profiles = listOf(
-        ProfileDisplayModel(
-            name = "Test",
-            paused = false,
-        ),
-    )
 
     val profilePagerState = rememberPagerState {
         profiles.size
@@ -61,7 +55,11 @@ fun AppDrawer(
             HorizontalPager(
                 state = profilePagerState,
             ) { page ->
-                println("ADAMLOG - GRID: $apps")
+                val profile = profiles[page]
+                val apps = apps.filter { launcherApp ->
+                    launcherApp.user == profile.userHandle
+                }
+
                 AppGrid(
                     apps = apps,
                     onAppClick = onAppClick,
