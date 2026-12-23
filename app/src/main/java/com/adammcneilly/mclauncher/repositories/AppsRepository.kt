@@ -13,6 +13,10 @@ import javax.inject.Inject
 
 interface AppsRepository {
     val apps: StateFlow<List<LauncherApp>>
+
+    fun launchApp(
+        app: LauncherApp,
+    )
 }
 
 class AppsRepositoryImpl @Inject constructor(
@@ -48,5 +52,16 @@ class AppsRepositoryImpl @Inject constructor(
         mutableApps.update {
             apps.flatten()
         }
+    }
+
+    override fun launchApp(
+        app: LauncherApp,
+    ) {
+        launcherApps.startMainActivity(
+            app.componentName,
+            app.user,
+            null,
+            null,
+        )
     }
 }

@@ -5,7 +5,6 @@ import com.adammcneilly.mclauncher.datetime.DateTimeProvider
 import com.adammcneilly.mclauncher.models.LauncherApp
 import com.adammcneilly.mclauncher.repositories.AppsRepository
 import com.adammcneilly.mclauncher.repositories.ProfileRepository
-import com.adammcneilly.mclauncher.usecases.LaunchAppUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import java.time.LocalDateTime
 import javax.inject.Inject
@@ -20,9 +19,8 @@ import javax.inject.Inject
 class LauncherViewModel
     @Inject
     constructor(
-        private val launchAppUseCase: LaunchAppUseCase,
         private val dateTimeProvider: DateTimeProvider,
-        appsRepository: AppsRepository,
+        private val appsRepository: AppsRepository,
         profileRepository: ProfileRepository,
     ) : ViewModel() {
         val profiles = profileRepository.profiles
@@ -31,7 +29,7 @@ class LauncherViewModel
         fun launchApp(
             app: LauncherApp,
         ) {
-            launchAppUseCase.invoke(app)
+            appsRepository.launchApp(app)
         }
 
         fun getCurrentTime(): LocalDateTime {

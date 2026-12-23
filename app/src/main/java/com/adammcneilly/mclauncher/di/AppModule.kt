@@ -6,8 +6,6 @@ import com.adammcneilly.mclauncher.repositories.AppsRepository
 import com.adammcneilly.mclauncher.repositories.AppsRepositoryImpl
 import com.adammcneilly.mclauncher.repositories.ProfileRepository
 import com.adammcneilly.mclauncher.repositories.ProfileRepositoryImpl
-import com.adammcneilly.mclauncher.usecases.LaunchAppUseCase
-import com.adammcneilly.mclauncher.usecases.LaunchAppUseCaseImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -20,12 +18,6 @@ import javax.inject.Singleton
 @Module
 @InstallIn(SingletonComponent::class)
 abstract class AppModule {
-    @Singleton
-    @Binds
-    abstract fun bindsLaunchAppUseCase(
-        impl: LaunchAppUseCaseImpl,
-    ): LaunchAppUseCase
-
     @Singleton
     @Binds
     abstract fun bindsDateTimeProvider(
