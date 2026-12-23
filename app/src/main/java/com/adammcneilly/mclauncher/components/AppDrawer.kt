@@ -68,6 +68,7 @@ fun AppDrawer(
 
                 AppGrid(
                     apps = apps,
+                    profileType = profile.type,
                     onAppClick = onAppClick,
                 )
             }
