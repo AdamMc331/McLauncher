@@ -11,7 +11,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
-interface AppsRepository {
+interface AppRepository {
     val apps: StateFlow<List<LauncherApp>>
 
     fun launchApp(
@@ -19,10 +19,10 @@ interface AppsRepository {
     )
 }
 
-class AppsRepositoryImpl @Inject constructor(
+class AppRepositoryImpl @Inject constructor(
     @ApplicationContext context: Context,
     private val profileRepository: ProfileRepository,
-) : AppsRepository {
+) : AppRepository {
     private val selfPackageName = context.packageName
     private val launcherApps = requireNotNull(context.getSystemService<LauncherApps>())
 
