@@ -44,7 +44,7 @@ fun AppDrawer(
                 .statusBarsPadding(),
         ) {
             if (profiles.size > 1) {
-                ProfileTypeTabRow(
+                ProfileTabRow(
                     profiles = profiles,
                     selectedTabIndex = selectedTabIndex.value,
                     onTabClick = { index ->

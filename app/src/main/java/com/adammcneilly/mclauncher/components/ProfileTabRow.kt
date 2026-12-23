@@ -8,7 +8,7 @@ import androidx.compose.ui.Modifier
 import com.adammcneilly.mclauncher.models.Profile
 
 @Composable
-fun ProfileTypeTabRow(
+fun ProfileTabRow(
     profiles: List<Profile>,
     selectedTabIndex: Int,
     onTabClick: (Int) -> Unit,
