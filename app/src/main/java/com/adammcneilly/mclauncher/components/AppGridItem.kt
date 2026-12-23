@@ -1,7 +1,5 @@
 package com.adammcneilly.mclauncher.components
 
-import android.content.ComponentName
-import android.os.UserHandle
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -17,15 +15,14 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
 import androidx.compose.ui.tooling.preview.PreviewParameterProvider
 import androidx.compose.ui.unit.dp
-import com.adammcneilly.mclauncher.R
 import com.adammcneilly.mclauncher.models.App
 import com.adammcneilly.mclauncher.models.Profile
+import com.adammcneilly.mclauncher.previewutils.PreviewUtils
 import com.adammcneilly.mclauncher.theme.McLauncherTheme
 import com.google.accompanist.drawablepainter.rememberDrawablePainter
 
@@ -87,14 +84,7 @@ fun AppGridItem(
 fun AppGridItemPreview(
     @PreviewParameter(ProfileTypePreviewParameterProvider::class) profileType: Profile.Type,
 ) {
-    val icon = LocalContext.current.resources.getDrawable(R.drawable.ic_launcher_background, null)
-
-    val app = App(
-        label = "Test App",
-        icon = icon,
-        user = UserHandle.getUserHandleForUid(0),
-        componentName = ComponentName("", ""),
-    )
+    val app = PreviewUtils.previewApp()
 
     McLauncherTheme {
         AppGridItem(
