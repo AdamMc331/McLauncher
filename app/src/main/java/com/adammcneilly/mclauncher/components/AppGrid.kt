@@ -14,14 +14,16 @@ import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.adammcneilly.mclauncher.displaymodels.AppDisplayModel
+import com.adammcneilly.mclauncher.models.App
+import com.adammcneilly.mclauncher.models.Profile
 
 private const val APP_GRID_COLUMNS = 4
 
 @Composable
 fun AppGrid(
-    apps: List<AppDisplayModel>,
-    onAppClick: (AppDisplayModel) -> Unit,
+    apps: List<App>,
+    profileType: Profile.Type,
+    onAppClick: (App) -> Unit,
 ) {
     LazyVerticalGrid(
         columns = GridCells.Fixed(APP_GRID_COLUMNS),
@@ -35,12 +37,10 @@ fun AppGrid(
     ) {
         items(
             items = apps,
-            key = { app ->
-                "${app.packageName}.${app.name}"
-            },
         ) { app ->
             AppGridItem(
                 app = app,
+                profileType = profileType,
                 modifier = Modifier
                     .clickable {
                         onAppClick.invoke(app)

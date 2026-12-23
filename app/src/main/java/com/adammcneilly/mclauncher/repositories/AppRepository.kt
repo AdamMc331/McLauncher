@@ -11,14 +11,18 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import javax.inject.Inject
 
-interface AppsRepository {
+interface AppRepository {
     val apps: StateFlow<List<App>>
+
+    fun launchApp(
+        app: App,
+    )
 }
 
-class AppsRepositoryImpl @Inject constructor(
+class AppRepositoryImpl @Inject constructor(
     @ApplicationContext context: Context,
     private val profileRepository: ProfileRepository,
-) : AppsRepository {
+) : AppRepository {
     private val selfPackageName = context.packageName
     private val launcherApps = requireNotNull(context.getSystemService<LauncherApps>())
 
@@ -39,17 +43,25 @@ class AppsRepositoryImpl @Inject constructor(
                 .filter { launcherActivityInfo ->
                     launcherActivityInfo.activityInfo.packageName != selfPackageName
                 }.map { installedApp ->
-                    App(
-                        profile = profile,
-                        launcherApp = installedApp,
-                    )
+                    App(installedApp)
                 }.sortedBy { app ->
-                    app.name
+                    app.label
                 }.toList()
         }
 
         mutableApps.update {
             apps.flatten()
         }
+    }
+
+    override fun launchApp(
+        app: App,
+    ) {
+        launcherApps.startMainActivity(
+            app.componentName,
+            app.user,
+            null,
+            null,
+        )
     }
 }
