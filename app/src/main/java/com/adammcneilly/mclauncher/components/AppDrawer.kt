@@ -109,7 +109,7 @@ fun AppDrawerSingleAccountPreview() {
 fun AppDrawerMultipleAccountPreview() {
     val icon = LocalContext.current.resources.getDrawable(R.drawable.ic_launcher_background, null)
 
-    val personalApps = List(10) { index ->
+    val apps = List(10) { index ->
         LauncherApp(
             label = "App $index",
             icon = icon,
@@ -117,17 +117,6 @@ fun AppDrawerMultipleAccountPreview() {
             componentName = ComponentName("", ""),
         )
     }
-
-    val workApps = List(10) { index ->
-        LauncherApp(
-            label = "App $index",
-            icon = icon,
-            user = UserHandle.getUserHandleForUid(10),
-            componentName = ComponentName("", ""),
-        )
-    }
-
-    val apps = personalApps + workApps
 
     McLauncherTheme {
         AppDrawer(
