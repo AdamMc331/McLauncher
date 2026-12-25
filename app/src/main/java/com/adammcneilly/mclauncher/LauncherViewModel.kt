@@ -6,6 +6,7 @@ import com.adammcneilly.mclauncher.datetime.DateTimeProvider
 import com.adammcneilly.mclauncher.models.App
 import com.adammcneilly.mclauncher.repositories.AppRepository
 import com.adammcneilly.mclauncher.repositories.ProfileRepository
+import com.adammcneilly.mclauncher.repositories.StatusBarRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -36,6 +37,7 @@ class LauncherViewModel
     constructor(
         private val dateTimeProvider: DateTimeProvider,
         private val appRepository: AppRepository,
+        private val statusBarRepository: StatusBarRepository,
         profileRepository: ProfileRepository,
     ) : ViewModel() {
         private val mutableState = MutableStateFlow(LauncherUiState())
@@ -75,7 +77,7 @@ class LauncherViewModel
             return dateTimeProvider.now()
         }
 
-        fun openSearch() {
+        fun onSwipeUp() {
             mutableState.update { currentState ->
                 currentState.copy(
                     searching = true,
@@ -83,12 +85,16 @@ class LauncherViewModel
             }
         }
 
-        fun closeSearch() {
-            mutableState.update { currentState ->
-                currentState.copy(
-                    searching = false,
-                    searchQuery = "",
-                )
+        fun onSwipeDown() {
+            if (state.value.searching) {
+                mutableState.update { currentState ->
+                    currentState.copy(
+                        searching = false,
+                        searchQuery = "",
+                    )
+                }
+            } else {
+                statusBarRepository.openNotificationPanel()
             }
         }
 

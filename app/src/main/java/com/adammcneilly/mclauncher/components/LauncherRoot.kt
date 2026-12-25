@@ -17,7 +17,7 @@ fun LauncherRoot(
 
     BackHandler {
         if (state.value.searching) {
-            viewModel.closeSearch()
+            viewModel.onSwipeDown()
         }
     }
 
@@ -30,9 +30,9 @@ fun LauncherRoot(
             .pointerInput(Unit) {
                 detectVerticalDragGestures { _, dragAmount ->
                     if (dragAmount < -8f) {
-                        viewModel.openSearch()
+                        viewModel.onSwipeUp()
                     } else if (dragAmount > 8f) {
-                        viewModel.closeSearch()
+                        viewModel.onSwipeDown()
                     }
                 }
             },

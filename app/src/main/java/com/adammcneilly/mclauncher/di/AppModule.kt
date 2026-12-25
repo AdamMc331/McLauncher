@@ -6,6 +6,8 @@ import com.adammcneilly.mclauncher.repositories.AppRepository
 import com.adammcneilly.mclauncher.repositories.AppRepositoryImpl
 import com.adammcneilly.mclauncher.repositories.ProfileRepository
 import com.adammcneilly.mclauncher.repositories.ProfileRepositoryImpl
+import com.adammcneilly.mclauncher.repositories.StatusBarRepository
+import com.adammcneilly.mclauncher.repositories.StatusBarRepositoryImpl
 import dagger.Binds
 import dagger.Module
 import dagger.hilt.InstallIn
@@ -35,4 +37,10 @@ abstract class AppModule {
     abstract fun bindsAppRepository(
         impl: AppRepositoryImpl,
     ): AppRepository
+
+    @Singleton
+    @Binds
+    abstract fun bindsStatusBarRepository(
+        impl: StatusBarRepositoryImpl,
+    ): StatusBarRepository
 }
