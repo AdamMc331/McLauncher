@@ -35,7 +35,7 @@ fun HomeScreen(
 fun HomeScreenPreview() {
     HomeScreen(
         currentTimeProvider = {
-            LocalDateTime.now()
+            LocalDateTime.of(2027, 1, 1, 10, 10)
         },
     )
 }
