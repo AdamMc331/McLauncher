@@ -6,8 +6,16 @@ import com.adammcneilly.mclauncher.models.App
 import com.adammcneilly.mclauncher.repositories.AppRepository
 import com.adammcneilly.mclauncher.repositories.ProfileRepository
 import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
 import java.time.LocalDateTime
 import javax.inject.Inject
+
+data class LauncherUiState(
+    val searching: Boolean = false,
+    val searchQuery: String = "",
+)
 
 /**
  * This is the main state management container for the launcher.
@@ -23,6 +31,8 @@ class LauncherViewModel
         private val appRepository: AppRepository,
         profileRepository: ProfileRepository,
     ) : ViewModel() {
+        private val mutableState = MutableStateFlow(LauncherUiState())
+        val state = mutableState.asStateFlow()
         val profiles = profileRepository.profiles
         val apps = appRepository.apps
 
@@ -34,5 +44,32 @@ class LauncherViewModel
 
         fun getCurrentTime(): LocalDateTime {
             return dateTimeProvider.now()
+        }
+
+        fun onSwipeUp() {
+            mutableState.update { currentState ->
+                currentState.copy(
+                    searching = true,
+                )
+            }
+        }
+
+        fun onSwipeDown() {
+            mutableState.update { currentState ->
+                currentState.copy(
+                    searching = false,
+                    searchQuery = "",
+                )
+            }
+        }
+
+        fun onSearchQueryChanged(
+            query: String,
+        ) {
+            mutableState.update { currentState ->
+                currentState.copy(
+                    searchQuery = query,
+                )
+            }
         }
     }

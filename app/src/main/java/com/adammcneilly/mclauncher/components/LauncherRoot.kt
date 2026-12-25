@@ -1,48 +1,33 @@
 package com.adammcneilly.mclauncher.components
 
-import androidx.compose.foundation.pager.VerticalPager
-import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.adammcneilly.mclauncher.LauncherViewModel
-import com.adammcneilly.mclauncher.models.LauncherPage
 
 @Composable
 fun LauncherRoot(
     viewModel: LauncherViewModel,
     modifier: Modifier = Modifier,
 ) {
-    val pages = LauncherPage.entries
+    val state = viewModel.state.collectAsStateWithLifecycle()
 
-    val pagerState = rememberPagerState {
-        pages.size
-    }
-
-    VerticalPager(
-        state = pagerState,
-        modifier = modifier,
-    ) { pageIndex ->
-        when (pages[pageIndex]) {
-            LauncherPage.Home -> {
-                HomeScreen(
-                    currentTimeProvider = viewModel::getCurrentTime,
-                )
-            }
-
-            LauncherPage.AppDrawer -> {
-                AppDrawer(
-                    profiles = viewModel.profiles
-                        .collectAsStateWithLifecycle()
-                        .value,
-                    apps = viewModel.apps
-                        .collectAsStateWithLifecycle()
-                        .value,
-                    onAppClick = { app ->
-                        viewModel.launchApp(app)
-                    },
-                )
-            }
-        }
-    }
+    HomeScreen(
+        searching = state.value.searching,
+        searchQuery = state.value.searchQuery,
+        currentTimeProvider = viewModel::getCurrentTime,
+        onSearchQueryChanged = viewModel::onSearchQueryChanged,
+        modifier = modifier
+            .pointerInput(Unit) {
+                detectVerticalDragGestures { _, dragAmount ->
+                    if (dragAmount < -8f) {
+                        viewModel.onSwipeUp()
+                    } else if (dragAmount > 8f) {
+                        viewModel.onSwipeDown()
+                    }
+                }
+            },
+    )
 }
