@@ -1,5 +1,6 @@
 package com.adammcneilly.mclauncher.components
 
+import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -14,18 +15,24 @@ fun LauncherRoot(
 ) {
     val state = viewModel.state.collectAsStateWithLifecycle()
 
+    BackHandler {
+        if (state.value.searching) {
+            viewModel.closeSearch()
+        }
+    }
+
     HomeScreen(
-        searching = state.value.searching,
-        searchQuery = state.value.searchQuery,
+        state = state.value,
         currentTimeProvider = viewModel::getCurrentTime,
         onSearchQueryChanged = viewModel::onSearchQueryChanged,
+        onAppClick = viewModel::launchApp,
         modifier = modifier
             .pointerInput(Unit) {
                 detectVerticalDragGestures { _, dragAmount ->
                     if (dragAmount < -8f) {
-                        viewModel.onSwipeUp()
+                        viewModel.openSearch()
                     } else if (dragAmount > 8f) {
-                        viewModel.onSwipeDown()
+                        viewModel.closeSearch()
                     }
                 }
             },

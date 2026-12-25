@@ -26,7 +26,7 @@ fun AppGrid(
     onAppClick: (App) -> Unit,
 ) {
     LazyVerticalGrid(
-        columns = GridCells.Fixed(APP_GRID_COLUMNS),
+        columns = GridCells.Adaptive(minSize = 100.dp),
         contentPadding = WindowInsets.navigationBars
             .asPaddingValues()
             .plus(PaddingValues(vertical = 16.dp)),
@@ -42,6 +42,7 @@ fun AppGrid(
                 app = app,
                 profileType = profileType,
                 modifier = Modifier
+                    .animateItem()
                     .clickable {
                         onAppClick.invoke(app)
                     },
