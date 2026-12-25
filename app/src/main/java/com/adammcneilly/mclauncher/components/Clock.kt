@@ -6,11 +6,9 @@ import android.content.Intent
 import android.content.IntentFilter
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -43,7 +41,6 @@ private fun getFormattedDate(
 fun Clock(
     currentTimeProvider: () -> LocalDateTime,
     modifier: Modifier = Modifier,
-    color: Color = Color.White,
 ) {
     val context = LocalContext.current
 
@@ -83,28 +80,26 @@ fun Clock(
         }
     }
 
-    CompositionLocalProvider(
-        LocalContentColor provides color,
+    Column(
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = modifier,
     ) {
-        Column(
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(8.dp),
-            modifier = modifier,
-        ) {
-            Text(
-                text = timeText,
-                style = MaterialTheme.typography.displayLargeEmphasized.copy(
-                    lineHeight = 75.sp,
-                ),
-                textAlign = TextAlign.Center,
-                fontSize = 100.sp,
-            )
+        Text(
+            text = timeText,
+            style = MaterialTheme.typography.displayLargeEmphasized.copy(
+                lineHeight = 75.sp,
+            ),
+            textAlign = TextAlign.Center,
+            fontSize = 100.sp,
+            color = MaterialTheme.colorScheme.primaryFixed,
+        )
 
-            Text(
-                text = dateText,
-                style = MaterialTheme.typography.titleMediumEmphasized,
-            )
-        }
+        Text(
+            text = dateText,
+            style = MaterialTheme.typography.titleMediumEmphasized,
+            color = Color.White,
+        )
     }
 }
 
