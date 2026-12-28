@@ -45,7 +45,9 @@ class AppRepositoryImpl @Inject constructor(
         val apps = profileRepository.profiles.value.map { profile ->
             launcherApps
                 .getActivityList(
+                    // packageName =
                     null,
+                    // user =
                     profile.userHandle,
                 ).asSequence()
                 .filter { launcherActivityInfo ->
