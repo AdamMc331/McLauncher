@@ -29,7 +29,7 @@ okhttp = "5.5.1"
 paparazzi = "2.0.0-alpha06"
 retrofit = "3.0.0"
 room = "2.8.5"
-testParameterInjector = "1.25"
+testParameterInjector = "1.26"
 
 [libraries]
 accompanist-drawablepainter = { module = "com.google.accompanist:accompanist-drawablepainter", version.ref = "accompanistDrawablepainter" }
