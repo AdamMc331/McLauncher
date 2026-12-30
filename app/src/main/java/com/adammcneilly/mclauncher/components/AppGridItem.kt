@@ -1,6 +1,5 @@
 package com.adammcneilly.mclauncher.components
 
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,7 +13,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.tooling.preview.PreviewParameter
@@ -24,7 +22,6 @@ import com.adammcneilly.mclauncher.models.App
 import com.adammcneilly.mclauncher.models.Profile
 import com.adammcneilly.mclauncher.previewutils.PreviewUtils
 import com.adammcneilly.mclauncher.theme.McLauncherTheme
-import com.google.accompanist.drawablepainter.rememberDrawablePainter
 
 @Composable
 fun AppGridItem(
@@ -38,12 +35,9 @@ fun AppGridItem(
         modifier = modifier,
     ) {
         Box {
-            Image(
-                painter = rememberDrawablePainter(app.icon),
+            AppIcon(
+                drawable = app.icon,
                 contentDescription = app.label,
-                modifier = Modifier
-                    .size(60.dp)
-                    .clip(CircleShape),
             )
 
             val profileTypeIcon = profileType.icon
